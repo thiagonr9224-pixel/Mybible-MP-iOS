@@ -1,0 +1,137 @@
+diff --git a/MyBibleMP/MainTabView.swift b/MyBibleMP/MainTabView.swift
+--- a/MyBibleMP/MainTabView.swift
++++ b/MyBibleMP/MainTabView.swift
+@@ -2,6 +2,7 @@
+ import UniformTypeIdentifiers
+
+ struct MainTabView: View {
+     @EnvironmentObject private var store: BibleLibraryStore
++    @StateObject private var reference = BibleReferenceStore()
+     var body: some View {
+         TabView {
+@@ -16,6 +17,7 @@
+         }
+         .tint(.primary)
++        .environmentObject(reference)
+         .alert("Aviso", isPresented: Binding(get: { store.errorMessage != nil }, set: { if !$0 { store.errorMessage = nil } })) {
+             Button("OK") { store.errorMessage = nil }
+         } message: { Text(store.errorMessage ?? "") }
+@@ -103,6 +105,7 @@
+ }
+ struct ReaderView: View {
+     @EnvironmentObject private var store: BibleLibraryStore
++    @EnvironmentObject private var reference: BibleReferenceStore
+     @State private var books: [BibleBook] = []
+@@ -138,6 +141,10 @@
+                                             }
+                                             .buttonStyle(.plain)
+                                         }
++                                        .contentShape(Rectangle())
++                                        .onTapGesture {
++                                            reference.selectVerse(verse.verse)
++                                        }
+                                     }
+                                 }
+                                 .padding()
+@@ -145,6 +152,8 @@
+                             }
+                         }
++                        Divider()
++                        AuxiliaryPanelView()
+                     }
+                     .onAppear { loadBooks(for: module) }
+@@ -162,7 +171,11 @@
+         HStack(spacing: 10) {
+             Menu {
+                 ForEach(books) { book in
+-                    Button(book.longName) { selectedBookNumber = book.bookNumber; chapter = 1; loadChapter(module) }
++                    Button(book.longName) {
++                        selectedBookNumber = book.bookNumber
++                        chapter = 1
++                        reference.selectBook(number: book.bookNumber, name: book.shortName)
++                        loadChapter(module)
++                    }
+                 }
+             } label: {
+@@ -182,6 +195,9 @@
+             books = try BibleDatabase.books(in: module)
+             if !books.contains(where: { $0.bookNumber == selectedBookNumber }) { selectedBookNumber = books.first?.bookNumber }
+             chapter = 1
++            if let selectedBook {
++                reference.selectBook(number: selectedBook.bookNumber, name: selectedBook.shortName)
++            }
+             loadChapter(module)
+@@ -190,6 +206,7 @@
+         do {
+             chapterCount = try BibleDatabase.chapterCount(module: module, bookNumber: selectedBookNumber)
+             chapter = min(max(chapter, 1), chapterCount)
++            reference.selectChapter(chapter)
+             verses = try BibleDatabase.verses(module: module, bookNumber: selectedBookNumber, chapter: chapter)
+@@ -205,6 +222,54 @@
+     }
+ }
+
++private enum AuxiliaryContent: String, CaseIterable, Identifiable {
++    case comments = "Comentários"
++    case dictionaries = "Dicionários"
++    case devotionals = "Devocionais"
++    var id: String { rawValue }
++}
++
++/// Estrutura inicial do painel. A leitura dos bancos auxiliares será conectada
++/// quando os formatos reais desses módulos forem identificados.
++private struct AuxiliaryPanelView: View {
++    @EnvironmentObject private var reference: BibleReferenceStore
++    @State private var selection: AuxiliaryContent = .comments
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: 10) {
++            Picker("Tipo de conteúdo", selection: $selection) {
++                ForEach(AuxiliaryContent.allCases) { item in
++                    Text(item.rawValue).tag(item)
++                }
++            }
++            .pickerStyle(.segmented)
++
++            HStack(spacing: 8) {
++                Image(systemName: iconName)
++                    .foregroundStyle(.secondary)
++                VStack(alignment: .leading, spacing: 3) {
++                    Text(reference.referenceText)
++                        .font(.subheadline.weight(.semibold))
++                    Text(emptyMessage)
++                        .font(.caption)
++                        .foregroundStyle(.secondary)
++                }
++                Spacer(minLength: 0)
++            }
++            .frame(maxWidth: .infinity, alignment: .leading)
++        }
++        .padding(.horizontal)
++        .padding(.vertical, 10)
++        .frame(minHeight: 112, maxHeight: 150)
++        .background(.bar)
++    }
++
++    private var iconName: String {
++        switch selection {
++        case .comments: return "text.book.closed"
++        case .dictionaries: return "character.book.closed"
++        case .devotionals: return "text.alignleft"
++        }
++    }
++
++    private var emptyMessage: String {
++        switch selection {
++        case .comments:
++            return "Importação de módulos de comentários ainda não implementada."
++        case .dictionaries:
++            return "Importação de dicionários ainda não implementada."
++        case .devotionals:
++            return "Importação de devocionais ainda não implementada."
++        }
++    }
++}
++
+ struct SearchView: View {
+     @EnvironmentObject private var store: BibleLibraryStore
