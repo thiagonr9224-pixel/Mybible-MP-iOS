@@ -1,0 +1,37 @@
+name: Build iOS IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate
+      - name: Build unsigned app
+        run: |
+          xcodebuild -project MyBibleMP.xcodeproj \
+            -scheme MyBibleMP \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/MyBibleMP.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO archive
+      - name: Package IPA
+        run: |
+          APP="$RUNNER_TEMP/MyBibleMP.xcarchive/Products/Applications/MyBibleMP.app"
+          test -d "$APP"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/"
+          cd "$RUNNER_TEMP/ipa"
+          zip -qry "$GITHUB_WORKSPACE/MyBibleMP-unsigned.ipa" Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyBibleMP-unsigned-IPA
+          path: MyBibleMP-unsigned.ipa
+          if-no-files-found: error
