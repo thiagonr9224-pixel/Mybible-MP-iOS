@@ -167,6 +167,7 @@ private enum StudySheet: Identifiable {
 struct AuxiliaryPanelView: View {
     @EnvironmentObject private var store: BibleLibraryStore
     @EnvironmentObject private var reference: BibleReferenceStore
+    @EnvironmentObject private var themes: ThemeStore
     @State private var selection: ModuleKind = .commentary
     @State private var isExpanded = true
     @State private var comments: [CommentaryEntry] = []
@@ -212,7 +213,7 @@ struct AuxiliaryPanelView: View {
         }
         .padding(.horizontal)
         .padding(.vertical, 10)
-        .background(.bar)
+        .themedSurface(themes.current?.ancillaryWindowsAppearance?.interfacePanel)
         .onChange(of: commentKey, initial: true) { _, _ in loadComments() }
         .sheet(item: $sheet) { item in
             switch item {

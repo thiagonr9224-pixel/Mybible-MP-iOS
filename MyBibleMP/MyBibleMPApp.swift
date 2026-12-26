@@ -4,11 +4,16 @@ import SwiftUI
 struct MyBibleMPApp: App {
     @StateObject private var library = BibleLibraryStore()
 
+    @StateObject private var themes = ThemeStore()
+    @StateObject private var telegram = TelegramSync()
+
     var body: some Scene {
         WindowGroup {
             MainTabView()
                 .environmentObject(library)
-                .preferredColorScheme(nil)
+                .environmentObject(themes)
+                .environmentObject(telegram)
+                .preferredColorScheme(themes.preferredScheme)
         }
     }
 }

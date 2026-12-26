@@ -173,6 +173,8 @@ struct LibraryView: View {
 struct ReaderView: View {
     @EnvironmentObject private var store: BibleLibraryStore
     @EnvironmentObject private var reference: BibleReferenceStore
+    @EnvironmentObject private var themes: ThemeStore
+    @Environment(\.colorScheme) private var colorScheme
     @State private var books: [BibleBook] = []
     @State private var selectedBookNumber: Int?
     @State private var chapter = 1
@@ -205,16 +207,18 @@ struct ReaderView: View {
                             )
                         } else {
                             ScrollView {
-                                VStack(alignment: .leading, spacing: 15) {
+                                VStack(alignment: .leading,
+                                       spacing: themes.current?.bibleTextAppearance.verseSpacing.map { 8 + $0 } ?? 15) {
                                     ForEach(verses) { verse in
                                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                                             Text("\(verse.verse)")
-                                                .font(.caption.weight(.bold))
-                                                .foregroundStyle(.secondary)
+                                                .font(numberFont)
+                                                .foregroundStyle(numberColor)
                                                 .frame(minWidth: 22, alignment: .trailing)
 
-                                            Text(displayText(verse.text))
-                                                .font(.system(size: 18))
+                                            Text(themes.verseText(verse.text, scheme: colorScheme))
+                                                .font(themes.font(themes.current?.bibleTextAppearance.verseTextStyle,
+                                                                  fallbackSize: 15))
                                                 .textSelection(.enabled)
 
                                             Spacer(minLength: 0)
@@ -240,6 +244,7 @@ struct ReaderView: View {
                                 }
                                 .padding()
                             }
+                            .background(themes.background(colorScheme))
                         }
 
                         Divider()
@@ -300,7 +305,7 @@ struct ReaderView: View {
         .buttonStyle(.bordered)
         .padding(.horizontal)
         .padding(.vertical, 10)
-        .background(.bar)
+        .themedSurface(themes.current?.ancillaryWindowsAppearance?.mainWindowControls)
     }
 
     private func loadBooks(for module: BibleModule) {
@@ -344,8 +349,16 @@ struct ReaderView: View {
         loadChapter(module)
     }
 
-    private func displayText(_ raw: String) -> String {
-        BibleTextFormatter.plainText(raw)
+    private var numberFont: Font {
+        guard let style = themes.current?.bibleTextAppearance.verseNumberTextStyle else {
+            return .caption.weight(.bold)
+        }
+        return themes.font(style, fallbackSize: 11)
+    }
+
+    private var numberColor: Color {
+        themes.current?.bibleTextAppearance.verseNumberTextStyle?
+            .dayAndNightColor?.color(colorScheme) ?? .secondary
     }
 }
 
@@ -462,27 +475,22 @@ struct SavedItemsView: View {
     }
 }
 
-struct SettingsView: View {
-    var body: some View {
-        NavigationStack {
-            List {
-                Section("Aplicativo") {
-                    LabeledContent("Projeto", value: "MyBible MP iOS")
-                    LabeledContent("Versão", value: "0.3.0 — módulos de estudo")
-                }
-                Section("Recursos") {
-                    Label("Importação de módulos SQLite", systemImage: "checkmark.circle.fill")
-                        .foregroundStyle(.green)
-                    Label("Leitura por livro e capítulo", systemImage: "checkmark.circle.fill")
-                        .foregroundStyle(.green)
-                    Label("Pesquisa textual", systemImage: "checkmark.circle.fill")
-                        .foregroundStyle(.green)
-                    Label("Favoritar versículos", systemImage: "checkmark.circle.fill")
-                        .foregroundStyle(.green)
-                    Label("Notas, destaques e Strong interativo", systemImage: "clock")
-                }
-            }
-            .navigationTitle("Ajustes")
-        }
+
+private struct ThemedSurface: ViewModifier {
+    let surface: ThemeSurface?
+    @Environment(\.colorScheme) private var colorScheme
+
+    func body(content: Content) -> some View {
+        let foreground = surface?.foregroundColor?.color(colorScheme)
+        let background = surface?.backgroundColor?.color(colorScheme)
+        content
+            .foregroundStyle(foreground ?? .primary)
+            .background(background.map { AnyShapeStyle($0) } ?? AnyShapeStyle(.bar))
+    }
+}
+
+extension View {
+    func themedSurface(_ surface: ThemeSurface?) -> some View {
+        modifier(ThemedSurface(surface: surface))
     }
 }

@@ -14,6 +14,8 @@ Projeto SwiftUI para iOS, compilável remotamente pelo GitHub Actions. Esta vers
 - [x] Pesquisar palavras e expressões no módulo ativo.
 - [x] Marcar e desmarcar versículos favoritos; persistir os favoritos localmente.
 - [x] Importar e consultar comentários, dicionários e devocionais.
+- [x] Temas `.theme.json` (cores de dia/noite, fonte e tamanho na leitura).
+- [x] Sincronizar módulos e temas por um bot do Telegram (até 20 MB por arquivo).
 - [ ] Abrir as referências bíblicas (links `B:`) dos módulos de estudo.
 - [ ] Exibir detalhes Strong ao tocar nas palavras.
 - [ ] Notas, destaques, histórico e sincronização.

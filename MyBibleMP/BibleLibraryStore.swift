@@ -77,29 +77,41 @@ final class BibleLibraryStore: ObservableObject {
         let didAccess = sourceURL.startAccessingSecurityScopedResource()
         defer { if didAccess { sourceURL.stopAccessingSecurityScopedResource() } }
         do {
-            let inspected = try BibleDatabase.inspect(sourceURL)
-            var destination = modulesFolder.appendingPathComponent(sourceURL.lastPathComponent)
-            if FileManager.default.fileExists(atPath: destination.path) {
-                let base = sourceURL.deletingPathExtension().lastPathComponent
-                let ext = sourceURL.pathExtension
-                destination = modulesFolder.appendingPathComponent("\(base)-\(UUID().uuidString.prefix(8)).\(ext)")
-            }
-            try FileManager.default.copyItem(at: sourceURL, to: destination)
-            reloadModules()
-            // Seleciona o módulo que acabou de ser importado.
-            let importedID = destination.lastPathComponent
-            switch inspected {
-            case .bible:
-                activeModuleID = importedID
-            case .study(let module):
-                if let imported = studyModules.first(where: { $0.id == importedID && $0.kind == module.kind }) {
-                    selectStudyModule(imported)
-                }
-            }
+            try install(from: sourceURL)
             statusMessage = "Módulo importado com sucesso."
             errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription
+        }
+    }
+
+    /// Valida, copia e seleciona um módulo. Usado pela importação e pela sincronização.
+    func install(from sourceURL: URL) throws {
+        let inspected = try BibleDatabase.inspect(sourceURL)
+        var destination = modulesFolder.appendingPathComponent(sourceURL.lastPathComponent)
+        var alreadyInstalled = false
+        if FileManager.default.fileExists(atPath: destination.path) {
+            if FileManager.default.contentsEqual(atPath: sourceURL.path, andPath: destination.path) {
+                alreadyInstalled = true
+            } else {
+                let base = sourceURL.deletingPathExtension().lastPathComponent
+                let ext = sourceURL.pathExtension
+                destination = modulesFolder.appendingPathComponent("\(base)-\(UUID().uuidString.prefix(8)).\(ext)")
+            }
+        }
+        if !alreadyInstalled {
+            try FileManager.default.copyItem(at: sourceURL, to: destination)
+        }
+        reloadModules()
+        // Seleciona o módulo que acabou de ser importado.
+        let importedID = destination.lastPathComponent
+        switch inspected {
+        case .bible:
+            activeModuleID = importedID
+        case .study(let module):
+            if let imported = studyModules.first(where: { $0.id == importedID && $0.kind == module.kind }) {
+                selectStudyModule(imported)
+            }
         }
     }
 
