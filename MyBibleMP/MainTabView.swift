@@ -3,36 +3,6 @@ import UniformTypeIdentifiers
 
 /// Estado compartilhado da referência bíblica entre o leitor e o painel auxiliar.
 @MainActor
-final class BibleReferenceStore: ObservableObject {
-    @Published private(set) var bookNumber: Int?
-    @Published private(set) var bookName = ""
-    @Published private(set) var chapter = 1
-    @Published private(set) var verse: Int?
-
-    func selectBook(number: Int, name: String) {
-        bookNumber = number
-        bookName = name
-        chapter = 1
-        verse = nil
-    }
-
-    func selectChapter(_ value: Int) {
-        chapter = max(1, value)
-        verse = nil
-    }
-
-    func selectVerse(_ value: Int) {
-        verse = max(1, value)
-    }
-
-    var referenceText: String {
-        guard !bookName.isEmpty else { return "Selecione uma passagem" }
-        if let verse {
-            return "\(bookName) \(chapter):\(verse)"
-        }
-        return "\(bookName) \(chapter)"
-    }
-}
 
 struct MainTabView: View {
     @EnvironmentObject private var store: BibleLibraryStore
