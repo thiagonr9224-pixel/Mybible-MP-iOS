@@ -269,10 +269,10 @@ struct AuxiliaryPanelView: View {
             }
         case .dictionary:
             Button("Abrir dicionário") { sheet = .dictionary(module) }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(ProminentActionButtonStyle())
         case .devotional:
             Button("Ler devocional de hoje") { sheet = .devotional(module) }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(ProminentActionButtonStyle())
         }
     }
 

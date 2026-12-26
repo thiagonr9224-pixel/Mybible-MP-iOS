@@ -48,7 +48,7 @@ struct LibraryView: View {
                         Text("Importe um módulo MyBible (.SQLite3) para começar a leitura.")
                     } actions: {
                         Button("Importar módulo") { showingImporter = true }
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(ProminentActionButtonStyle())
                     }
                 } else {
                     List {

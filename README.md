@@ -1,4 +1,4 @@
-# MyBible MP iOS — reconstrução nativa
+# Spirit's Sword (MyBible MP iOS) — reconstrução nativa
 
 Projeto SwiftUI para iOS, compilável remotamente pelo GitHub Actions. Esta versão implementa a primeira fatia funcional da reconstrução: importação de módulos SQLite do MyBible, biblioteca local, leitura por livro/capítulo, pesquisa textual e favoritos persistentes.
 

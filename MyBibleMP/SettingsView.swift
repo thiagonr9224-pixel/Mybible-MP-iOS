@@ -8,6 +8,13 @@ struct SettingsView: View {
     @State private var showingThemeImporter = false
     @State private var themeError: String?
 
+    private var appVersion: String {
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? "—"
+        let build = info?["CFBundleVersion"] as? String ?? "—"
+        return "\(version) (\(build))"
+    }
+
     var body: some View {
         NavigationStack {
             List {
@@ -58,8 +65,8 @@ struct SettingsView: View {
                 }
 
                 Section("Aplicativo") {
-                    LabeledContent("Projeto", value: "MyBible MP iOS")
-                    LabeledContent("Versão", value: "0.4.0 — temas e sincronização")
+                    LabeledContent("Nome", value: "Spirit's Sword")
+                    LabeledContent("Versão", value: appVersion)
                 }
             }
             .navigationTitle("Ajustes")
