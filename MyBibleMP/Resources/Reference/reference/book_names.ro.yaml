@@ -1,0 +1,151 @@
+# Bible book name aliases (ro) for reference recognition.
+# book_number -> list of abbreviations / names.
+# Loaded on demand from book_names.ro.yaml
+10:
+  - Genesis
+  - Geneza
+20:
+  - Exod
+30:
+  - Levitic
+40:
+  - Numeri
+50:
+  - Deuteronom
+60:
+  - Iosua
+70:
+  - Judecători
+80:
+  - Rut
+90:
+  - 1 Samuel
+100:
+  - 2 Samuel
+110:
+  - 1 Împăraţi
+120:
+  - 2 Împăraţi
+130:
+  - 1 Cr
+  - 1 Croinici
+  - 1 Cronici
+  - 1 Cronini
+140:
+  - 2 Cr
+  - 2 Croinici
+  - 2 Cronici
+  - 2 Cronini
+150:
+  - Ezra
+160:
+  - Neemia
+190:
+  - Estera
+220:
+  - Iov
+230:
+  - Psalmul
+240:
+  - Proverbe
+250:
+  - Eclesiasticul
+  - Eclesiastul
+260:
+  - Cântarea Cântărilor
+290:
+  - Isaia
+300:
+  - Ieremia
+310:
+  - Plângerile
+330:
+  - Ezechel
+  - Ezechiel
+340:
+  - Daniel
+350:
+  - Osea
+360:
+  - Ioel
+370:
+  - Am
+  - Amos
+380:
+  - Obadia
+390:
+  - Iona
+400:
+  - Mica
+410:
+  - Naum
+420:
+  - Habacuc
+430:
+  - Ţefania
+440:
+  - Hagai
+450:
+  - Zaharia
+460:
+  - Maleahi
+462:
+  - 1 Macabei
+464:
+  - 2 Macabei
+470:
+  - Matei
+480:
+  - Marcu
+490:
+  - Luca
+500:
+  - Ioan
+510:
+  - Faptele Apostolilor
+520:
+  - Romani
+530:
+  - 1 Corinteni
+540:
+  - 2 Corinteni
+550:
+  - Galateni
+560:
+  - Efeseni
+  - Eph
+  - Ephesians
+570:
+  - Filipeni
+580:
+  - Coloseni
+590:
+  - 1 Tesaloniceni
+600:
+  - 2 Tesaloniceni
+610:
+  - 1 Timotei
+620:
+  - 2 Timotei
+630:
+  - Tit
+640:
+  - Filimon
+650:
+  - Evrei
+660:
+  - Iacov
+670:
+  - 1 Petru
+680:
+  - 2 Petru
+690:
+  - 1 Ioan
+700:
+  - 2 Ioan
+710:
+  - 3 Ioan
+720:
+  - Iuda
+730:
+  - Apocalipsa

@@ -1,0 +1,116 @@
+import Foundation
+import SwiftUI
+import UniformTypeIdentifiers
+
+@MainActor
+struct SavedBibleVerse: Identifiable, Codable {
+    let id: String
+    let moduleTitle: String
+    let bookName: String
+    let chapter: Int
+    let verse: Int
+    let text: String
+}
+
+final class BibleLibraryStore: ObservableObject {
+    @Published private(set) var modules: [BibleModule] = []
+    @Published var activeModuleID: String? {
+        didSet { UserDefaults.standard.set(activeModuleID, forKey: "activeBibleModuleID") }
+    }
+    @Published var statusMessage: String?
+    @Published var errorMessage: String?
+    @Published private(set) var favorites: [SavedBibleVerse] = []
+
+    private let favoritesKey = "myBibleSavedVerses"
+
+    init() {
+        activeModuleID = UserDefaults.standard.string(forKey: "activeBibleModuleID")
+        if let data = UserDefaults.standard.data(forKey: favoritesKey),
+           let decoded = try? JSONDecoder().decode([SavedBibleVerse].self, from: data) {
+            favorites = decoded
+        }
+        reloadModules()
+    }
+
+    var activeModule: BibleModule? {
+        modules.first { $0.id == activeModuleID } ?? modules.first
+    }
+
+    func reloadModules() {
+        let folder = modulesFolder
+        let urls = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+        modules = urls.filter { ["sqlite3", "sqlite", "db"].contains($0.pathExtension.lowercased()) }
+            .compactMap { try? BibleDatabase.inspect($0) }
+            .sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
+        if let activeModuleID, modules.contains(where: { $0.id == activeModuleID }) { return }
+        self.activeModuleID = modules.first?.id
+    }
+
+    func importModule(from sourceURL: URL) {
+        let didAccess = sourceURL.startAccessingSecurityScopedResource()
+        defer { if didAccess { sourceURL.stopAccessingSecurityScopedResource() } }
+        do {
+            _ = try BibleDatabase.inspect(sourceURL)
+            let destination = modulesFolder.appendingPathComponent(sourceURL.lastPathComponent)
+            if FileManager.default.fileExists(atPath: destination.path) {
+                let base = sourceURL.deletingPathExtension().lastPathComponent
+                let ext = sourceURL.pathExtension
+                let unique = "\(base)-\(UUID().uuidString.prefix(8)).\(ext)"
+                try FileManager.default.copyItem(at: sourceURL, to: modulesFolder.appendingPathComponent(unique))
+            } else {
+                try FileManager.default.copyItem(at: sourceURL, to: destination)
+            }
+            reloadModules()
+            if let latest = modules.first { activeModuleID = latest.id }
+            statusMessage = "Módulo importado com sucesso."
+            errorMessage = nil
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    func removeModule(_ module: BibleModule) {
+        do {
+            try FileManager.default.removeItem(at: module.fileURL)
+            if activeModuleID == module.id { activeModuleID = nil }
+            reloadModules()
+            statusMessage = "Módulo removido da biblioteca."
+        } catch { errorMessage = error.localizedDescription }
+    }
+
+    func isFavorite(_ verse: BibleVerse, module: BibleModule) -> Bool {
+        favorites.contains { $0.id == favoriteKey(verse, module: module) }
+    }
+
+    func toggleFavorite(_ verse: BibleVerse, module: BibleModule, bookName: String) {
+        let key = favoriteKey(verse, module: module)
+        if favorites.contains(where: { $0.id == key }) {
+            favorites.removeAll { $0.id == key }
+        } else {
+            favorites.append(SavedBibleVerse(id: key, moduleTitle: module.title,
+                                             bookName: bookName, chapter: verse.chapter,
+                                             verse: verse.verse, text: verse.text))
+        }
+        if let data = try? JSONEncoder().encode(favorites) {
+            UserDefaults.standard.set(data, forKey: favoritesKey)
+        }
+    }
+
+    func removeFavorite(_ favorite: SavedBibleVerse) {
+        favorites.removeAll { $0.id == favorite.id }
+        if let data = try? JSONEncoder().encode(favorites) {
+            UserDefaults.standard.set(data, forKey: favoritesKey)
+        }
+    }
+
+    private func favoriteKey(_ verse: BibleVerse, module: BibleModule) -> String {
+        "\(module.id)|\(verse.id)"
+    }
+
+    private var modulesFolder: URL {
+        let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let folder = documents.appendingPathComponent("Modules", isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        return folder
+    }
+}

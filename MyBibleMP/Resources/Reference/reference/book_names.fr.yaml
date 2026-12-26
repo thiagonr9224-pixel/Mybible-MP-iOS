@@ -1,0 +1,288 @@
+# Bible book name aliases (fr) for reference recognition.
+# book_number -> list of abbreviations / names.
+# Loaded on demand from book_names.fr.yaml
+10:
+  - Ge
+  - Gen
+  - Genèse
+  - Gn
+20:
+  - Ex
+  - Exode
+30:
+  - Lv
+  - Lé
+  - Lévitique
+40:
+  - Nb
+  - No
+  - Nom
+  - Nombres
+50:
+  - De
+  - Deut
+  - Deutéronome
+  - Dt
+60:
+  - 2 Thes
+  - Jos
+  - Josué
+70:
+  - Jg
+  - Juges
+80:
+  - Rt
+  - Ru
+  - Ruth
+90:
+  - 1 S
+  - 1 Sa
+  - 1 Sam
+  - 1 Samuel
+  - I Sam
+100:
+  - 2 S
+  - 2 Sa
+  - 2 Sam
+  - 2 Samuel
+110:
+  - 1 R
+  - 1 Roi
+  - 1 Rois
+  - 1R
+  - I R
+120:
+  - 2 R
+  - 2 Roi
+  - 2 Rois
+  - 2R
+  - II R
+130:
+  - 1 Ch
+  - 1 Chroniques
+140:
+  - 2 Ch
+  - 2 Chroniques
+150:
+  - Esd
+  - Esdras
+160:
+  - Ne
+  - Né
+  - Néhémie
+190:
+  - Est
+  - Esther
+220:
+  - Jb
+  - Job
+230:
+  - Ps
+  - Psaume
+  - Psaumes
+  - Psm
+240:
+  - Pr
+  - Proverbes
+250:
+  - Ec
+  - Ecclésiaste
+260:
+  - Ca
+  - Cantique
+  - Ct
+290:
+  - Es
+  - Is
+  - És
+  - Ésaïe
+300:
+  - Jr
+  - Jé
+  - Jérémie
+310:
+  - La
+  - Lamentations
+  - Lm
+330:
+  - Ez
+  - "d'Ézéchiel"
+  - Éz
+  - Ézch
+  - Ézéchiel
+  - Ézékiel
+340:
+  - Da
+  - Dan
+  - Daniel
+  - Dn
+350:
+  - Os
+  - Osée
+360:
+  - Jl
+  - Joë
+  - Joël
+370:
+  - Am
+  - Amos
+380:
+  - Ab
+  - Abdias
+390:
+  - Jon
+  - Jonas
+400:
+  - Mi
+  - Michée
+410:
+  - Na
+  - Nahum
+420:
+  - Ha
+  - Habacuc
+430:
+  - So
+  - Sophonie
+440:
+  - Ag
+  - Aggée
+450:
+  - Za
+  - Zacharie
+460:
+  - Mal
+  - Malachie
+  - Ml
+462:
+  - 1 Maccabées
+  - Ma1
+464:
+  - 2 Maccabées
+  - Ma2
+466:
+  - 3 Maccabées
+  - Ma3
+  - Ma4
+467:
+  - 4 Maccabées
+470:
+  - Mat
+  - Matt
+  - Matthieu
+  - Mt
+480:
+  - Mar
+  - Marc
+  - Mc
+490:
+  - Lc
+  - Lu
+  - Luc
+500:
+  - Jean
+  - Jn
+510:
+  - Ac
+  - Act
+  - Actes
+520:
+  - Rm
+  - Ro
+  - Rom
+  - Romains
+530:
+  - 1 Co
+  - 1 Cor
+  - 1 Corinthiens
+  - 1Co
+  - Co1
+540:
+  - 2 Co
+  - 2 Cor
+  - 2 Corinthiens
+  - Co2
+550:
+  - Ga
+  - Gal
+  - Galates
+560:
+  - Ep
+  - Ép
+  - Éph
+  - Éphésiens
+570:
+  - Ph
+  - Phil
+  - Philippiens
+580:
+  - Co
+  - Col
+  - Colossiens
+590:
+  - 1 Th
+  - 1 Thes
+  - 1 Thess
+  - 1 Thessaloniciens
+  - I Th
+600:
+  - 2 Th
+  - 2 Thess
+  - 2 Thessaloniciens
+  - II Th.
+610:
+  - 1 Ti
+  - 1 Tim
+  - 1 Timothée
+  - 1 Tm
+620:
+  - 2 Ti
+  - 2 Tim
+  - 2 Timothée
+  - 2 Tm
+630:
+  - Ti
+  - Tit
+  - Tite
+  - Tt
+640:
+  - Philémon
+  - Phl
+  - Phm
+650:
+  - Hé
+  - Héb
+  - Hébreux
+660:
+  - Ja
+  - Jacques
+  - Jc
+670:
+  - 1 P
+  - 1 Pi
+  - 1 Pierre
+680:
+  - 2 P
+  - 2 Pi
+  - 2 Pierre
+690:
+  - 1 Jean
+  - 1 Jn
+  - 1 Jon
+700:
+  - 2 Jean
+  - 2 Jn
+  - 2 Jon
+710:
+  - 3 Jean
+  - 3 Jn
+  - 3 Jon
+720:
+  - Jd
+  - Jud
+  - Jude
+730:
+  - Ap
+  - Apo
+  - Apoc
+  - Apocalypse

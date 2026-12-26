@@ -1,0 +1,272 @@
+# Bible book name aliases (it) for reference recognition.
+# book_number -> list of abbreviations / names.
+# Loaded on demand from book_names.it.yaml
+10:
+  - GENESI
+  - Genesi
+  - Gn
+20:
+  - ESODO
+  - Es
+  - Esodo
+30:
+  - LEVITICO
+  - Levitico
+  - Lv
+40:
+  - NUMERI
+  - Nm
+  - Numeri
+50:
+  - DEUTERONOMIO
+  - Deuteronomio
+  - Dt
+60:
+  - GIOSUÈ
+  - Giosuè
+  - Gs
+70:
+  - GIUDICI
+  - Gdc
+80:
+  - RT
+  - RUT
+  - Rt
+90:
+  - 1 SAMUELE
+  - 1 Sam
+  - 1 Samuele
+100:
+  - 2 SAMUELE
+  - 2 Sam
+  - 2 Samuele
+110:
+  - 1 RE
+  - 1 Re
+  - 1 re
+120:
+  - 2 RE
+  - 2 Re
+130:
+  - 1 CRONACHE
+  - 1 Cr
+  - 1 Cronache
+140:
+  - 2 CRONACHE
+  - 2 Cr
+  - 2 Cronache
+150:
+  - ESDRA
+  - Esd
+  - Esdra
+160:
+  - NEEMIA
+  - Ne
+  - Neemia
+170:
+  - TOBIA
+  - Tb
+180:
+  - GIUDITTA
+  - Gdt
+190:
+  - ESTER
+  - Est
+192:
+  - Est.gr
+220:
+  - GIOBBE
+  - Gb
+230:
+  - SALMI
+  - SALMO
+  - Sal
+  - Salmi
+  - salmi
+  - salmo
+240:
+  - PROVERBI
+  - Prv
+250:
+  - QOELET
+  - Qo
+260:
+  - CANTICO
+  - Ct
+270:
+  - SAPIENZA
+  - Sap
+280:
+  - SIRACIDE
+  - Sir
+290:
+  - ISAIA
+  - Is
+  - Isaia
+300:
+  - GEREMIA
+  - Ger
+  - Geremia
+310:
+  - LAMENTAZIONI
+  - Lam
+315:
+  - Lett. Ger
+  - Lett.Ger
+320:
+  - BARUC
+  - Bar
+330:
+  - EZECHIELE
+  - Ez
+340:
+  - DANIELE
+  - Da
+  - Dn
+341:
+  - Suppl.Dn
+350:
+  - OSEA
+  - Os
+360:
+  - GIOELE
+  - Gl
+370:
+  - AMOS
+  - Am
+380:
+  - ABDIA
+  - Abd
+390:
+  - GIONA
+  - Gio
+400:
+  - MICHEA
+  - Mic
+410:
+  - NAUM
+  - Na
+420:
+  - ABACUC
+  - Ab
+430:
+  - SOFONIA
+  - Sof
+440:
+  - AGGEO
+  - Ag
+450:
+  - ZACCARIA
+  - Zc
+460:
+  - MALACHIA
+  - Ml
+462:
+  - 1 MACCABEI
+  - 1 Mac
+  - 1 Maccabei
+464:
+  - 2 MACCABEI
+  - 2 Mac
+  - 2 Maccabei
+466:
+  - 3 MACCABEI
+  - 3 Mac
+470:
+  - MATTEO
+  - Matteo
+  - Mt
+480:
+  - MARCO
+  - Marco
+  - Mc
+490:
+  - LUCA
+  - Lc
+  - Luca
+500:
+  - GIOVANNI
+  - Giovanni
+  - Gv
+  - In
+510:
+  - ATTI
+  - At
+  - Atti
+520:
+  - ROMANI
+  - Rm
+  - Romani
+530:
+  - 1 CORINZI
+  - 1 Cor
+  - 1 Corinzi
+540:
+  - 2 CORINZI
+  - 2 Cor
+  - 2 Corinzi
+550:
+  - Gal
+  - GÀLATI
+  - Gàlati
+560:
+  - EFESINI
+  - Ef
+570:
+  - FILIPPESI
+  - Fil
+580:
+  - COLOSSESI
+  - Col
+  - Colossesi
+590:
+  - 1 TESSALONICESI
+  - 1 Ts
+600:
+  - 2 TESSALONICESI
+  - 2 Ts
+610:
+  - 1 TIMÒTEO
+  - 1 Timòteo
+  - 1 Tm
+620:
+  - 2 TIMÒTEO
+  - 2 Timòteo
+  - 2 Tm
+630:
+  - TITO
+  - Tt
+640:
+  - Filèmone
+  - Fm
+650:
+  - EBREI
+  - Eb
+  - Giudici
+660:
+  - GIACOMO
+  - Gc
+670:
+  - 1 PIETRO
+  - 1 Pt
+680:
+  - 2 PIETRO
+  - 2 Pt
+690:
+  - 1 Giovanni
+  - 1 Gv
+  - 1 In
+700:
+  - 2 Giovanni
+  - 2 Gv
+  - 2 In
+710:
+  - 3 Giovanni
+  - 3 Gv
+  - 3 In
+720:
+  - GIUDA
+  - Gd
+730:
+  - APOCALISSE
+  - Ap

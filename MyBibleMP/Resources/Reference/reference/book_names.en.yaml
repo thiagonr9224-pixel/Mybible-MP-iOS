@@ -1,0 +1,467 @@
+# Bible book name aliases (en) for reference recognition.
+# book_number -> list of abbreviations / names.
+# Loaded on demand from book_names.en.yaml
+10:
+  - Ge
+  - Gen
+  - Genesis
+  - Gn
+20:
+  - Ex
+  - Exo
+  - Exod
+  - Exodus
+30:
+  - Lev
+  - Levi
+  - Leviticus
+  - Lv
+40:
+  - Nm
+  - Nu
+  - Num
+  - Numbers
+50:
+  - Deu
+  - Deut
+  - Deuteronomy
+  - Dt
+60:
+  - Jos
+  - Josh
+  - Joshua
+70:
+  - Jdg
+  - Jg
+  - Jud
+  - Judg
+  - Judges
+80:
+  - Rth
+  - Ru
+  - Ruth
+90:
+  - 1 Km
+  - 1 Sam
+  - 1 Samuel
+  - 1Sa
+  - 1Sam
+  - 1Samuel
+  - 1Sm
+  - I Sam
+  - Samuel
+100:
+  - 2 Km
+  - 2 Sam
+  - 2 Samuel
+  - 2Sa
+  - 2Sam
+  - 2Samuel
+  - 2Sm
+  - II Sam
+110:
+  - 1 K
+  - 1 Kg
+  - 1 Kgs
+  - 1 Ki
+  - 1 Kin
+  - 1 King
+  - 1 Kings
+  - 1Kg
+  - 1Kgs
+  - 1Ki
+  - 1Kin
+  - 1Kings
+  - 3 Km
+  - I Kings
+  - IKings
+120:
+  - 2 K
+  - 2 Kg
+  - 2 Kgs
+  - 2 Ki
+  - 2 Kin
+  - 2 King
+  - 2 Kings
+  - 2Kg
+  - 2Kgs
+  - 2Ki
+  - 2Kin
+  - 2Kings
+  - 4 Km
+  - II Kings
+130:
+  - 1 Ch
+  - 1 Chr
+  - 1 Chron
+  - 1 Chronicles
+  - 1Ch
+  - 1Chr
+  - 1Chron
+  - 1Chronicles
+  - Chronicles
+  - I Chron
+140:
+  - 2 Ch
+  - 2 Chr
+  - 2 Chron
+  - 2 Chronicles
+  - 2Ch
+  - 2Chr
+  - 2Chronicles
+  - II Chron
+150:
+  - Ez
+  - Ezr
+  - Ezra
+160:
+  - Neh
+  - Nehemiah
+165:
+  - 1 Esdr
+  - 1 Esdras
+170:
+  - Tob
+  - Tobit
+180:
+  - Jdt
+  - Jdth
+  - Judith
+190:
+  - Est
+  - Esth
+  - Esther
+220:
+  - Jb
+  - Job
+230:
+  - Ps
+  - Psa
+  - Psalm
+  - Psalms
+  - Pss
+232:
+  - Psalm 151
+235:
+  - PsSol
+240:
+  - Pr
+  - Pro
+  - Prov
+  - Proverbs
+245:
+  - Odai
+  - Ode
+  - Odes
+250:
+  - Ec
+  - Ecc
+  - Eccl
+  - Eccles
+  - Ecclesiastes
+260:
+  - SSol
+  - Sg
+  - Solomon
+  - Son
+  - Song
+  - Song of Songs
+270:
+  - Wis
+  - Wisdom
+  - Wsd
+280:
+  - Sir
+  - Sirach
+290:
+  - Is
+  - Isa
+  - Isaiah
+300:
+  - Jer
+  - Jeremiah
+  - Jr
+310:
+  - La
+  - Lam
+  - Lamentations
+  - Lm
+315:
+  - EpJer
+320:
+  - Bar
+  - Baruch
+326:
+  - Sus
+330:
+  - Eze
+  - Ezek
+  - Ezekiel
+  - Ezk
+  - Zec
+340:
+  - Da
+  - Dan
+  - Daniel
+  - Dg
+  - Dn
+345:
+  - Bel
+350:
+  - Hos
+  - Hosea
+  - Hoshĕa
+360:
+  - Jl
+  - Joe
+  - Joel
+370:
+  - Am
+  - Amo
+  - Amos
+380:
+  - Ob
+  - Oba
+  - Obad
+  - Obadiah
+390:
+  - Jnh
+  - Jon
+  - Jona
+  - Jonah
+400:
+  - Mi
+  - Mic
+  - Micah
+410:
+  - Na
+  - Nah
+  - Naham
+  - Nahum
+420:
+  - Hab
+  - Habakkuk
+  - Habakuk
+430:
+  - Zep
+  - Zeph
+  - Zephaniah
+  - Zph
+440:
+  - Hag
+  - Hagg
+  - Haggai
+  - Hg
+450:
+  - Zc
+  - Zch
+  - Zech
+  - Zechariah
+460:
+  - Mal
+  - Malachi
+462:
+  - 1 Mac
+  - 1 Macc
+  - 1 Maccabees
+  - 1Mac
+  - I Mac
+  - I Maccabees
+464:
+  - 2 Mac
+  - 2 Macc
+  - 2 Maccabees
+  - 2Mac
+  - II Mac
+  - II Maccabees
+466:
+  - 3 Macc
+  - III Mac
+467:
+  - 4 Macc
+468:
+  - 2 Esdr
+  - 2 Esdras
+470:
+  - Mat
+  - Matt
+  - Matthew
+  - Mt
+480:
+  - MRK
+  - Mar
+  - Mark
+  - Mk
+  - Mr
+490:
+  - LUK
+  - Lk
+  - Lu
+  - Luk
+  - Luke
+500:
+  - J
+  - Jn
+  - Jo
+  - Joh
+  - John
+510:
+  - Ac
+  - Act
+  - Acts
+520:
+  - Rm
+  - Ro
+  - Rom
+  - Romans
+530:
+  - 1 Cor
+  - 1 Corinthians
+  - 1Co
+  - 1Cor
+  - 1Corinthians
+  - I Cor
+540:
+  - 2 Cor
+  - 2 Corinthians
+  - 2Co
+  - 2Cor
+  - 2Corinthians
+  - II Cor
+550:
+  - Ga
+  - Gal
+  - Galatians
+  - Gl
+560:
+  - EPH
+  - Eph
+  - Ephesians
+570:
+  - Phi
+  - Phil
+  - Philip
+  - Philippians
+  - Phillipians
+  - Phillippians
+  - Php
+580:
+  - Col
+  - Colossian
+  - Colossians
+590:
+  - 1 Th
+  - 1 Thes
+  - 1 Thess
+  - 1 Thessalonians
+  - 1 Ths
+  - 1Th
+  - 1Thes
+  - 1Thess
+  - 1Thessalonians
+  - 1Ths
+  - I Thess
+600:
+  - 2 Th
+  - 2 Thes
+  - 2 Thess
+  - 2 Thessalonians
+  - 2 Ths
+  - 2Th
+  - 2Thes
+  - 2Thess
+  - 2Thessalonians
+  - 2Ths
+  - II Thess
+610:
+  - 1 Ti
+  - 1 Tim
+  - 1 Timothy
+  - 1Ti
+  - 1Tim
+  - 1Timothy
+  - 1Tm
+  - I Tim
+  - Timothy
+620:
+  - 2 Ti
+  - 2 Tim
+  - 2 Timothy
+  - 2Ti
+  - 2Tim
+  - 2Timothy
+  - 2Tm
+  - II Tim
+630:
+  - Ti
+  - Tit
+  - Titus
+640:
+  - Philem
+  - Philemon
+  - Phlm
+  - Phm
+650:
+  - Hb
+  - Heb
+  - Hebrew
+  - Hebrews
+660:
+  - Jacob
+  - Jam
+  - James
+  - Jas
+  - Jms
+  - Js
+670:
+  - 1 Pet
+  - 1 Peter
+  - 1 Pt
+  - 1Pe
+  - 1Pet
+  - 1Peter
+  - 1Pt
+  - I Pet
+  - I Peter
+680:
+  - 2 Pet
+  - 2 Peter
+  - 2 Pt
+  - 2Pe
+  - 2Pet
+  - 2Peter
+  - 2Pt
+  - II Pet
+  - II Peter
+690:
+  - 1 Jn
+  - 1 John
+  - 1J
+  - 1Jn
+  - 1Jo
+  - 1John
+  - I John
+700:
+  - 2 Jn
+  - 2 John
+  - 2J
+  - 2Jn
+  - 2Jo
+  - 2John
+  - II John
+710:
+  - 3 Jn
+  - 3 John
+  - 3J
+  - 3Jn
+  - 3John
+  - III John
+720:
+  - Jd
+  - Judah
+  - Jude
+730:
+  - Re
+  - Rev
+  - Revelation
+  - Rv

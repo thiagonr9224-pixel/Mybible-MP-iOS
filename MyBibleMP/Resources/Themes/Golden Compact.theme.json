@@ -1,0 +1,1336 @@
+{
+  "ancillaryWindowsAppearance": {
+    "balloonSizePercentage": 80,
+    "commentariesBalloonSizePercentage": 0,
+    "commentariesWindowSizePercentage": 150,
+    "contentFontName": "Tahoma",
+    "contentFontSize": 15.0,
+    "controlButtonsMaxTextSize": 0.0,
+    "devotionsWindowSizePercentage": 120,
+    "dictionaryWindowSizePercentage": 65,
+    "dropdownListTextSize": 0.0,
+    "isBookSelectionColorHighlighted": false,
+    "isDefaultDropdownListTextSize": false,
+    "isLimitingControlButtonsTextSize": false,
+    "isWithBackgroundForBalloonButtons": true,
+    "isWithWideDialogButtons": false,
+    "listTextSize": 0.0,
+    "notesWindowSizePercentage": 110,
+    "takingInterfaceColorsFromAnotherTheme": false,
+    "takingInterfaceFontsAndSizesFromAnotherTheme": false,
+    "textSize": 0.0,
+    "version": 4,
+    "ancillaryTextScalePercent": 85,
+    "buttonCornersRadius": 5.0,
+    "cardViewCornersRadius": 7.0,
+    "cardViewElevation": 2.5,
+    "cardViewIndent": 5.0,
+    "headerAreaElevation": 10.0,
+    "headingTextScalePercent": 110,
+    "interfaceFontName": "Tahoma",
+    "interfaceFontSize": 14.0,
+    "isPositionSelectionButtonsTextSizeLimited": true,
+    "isPositionSelectionWithSeparators": false,
+    "isUsingCardViewForListItems": true,
+    "mainWindowControlButtonWidth": 35,
+    "mainWindowControlsHeight": 30,
+    "menuFontSize": 13.5,
+    "menuIconSize": 30.0,
+    "notesFontName": "Tahoma",
+    "notesFontSize": 15.0,
+    "panelElevation": 10.0,
+    "positionSelectionButtonsMaxTextSize": 18.0,
+    "bookSelectionActs": {
+      "backgroundColor": {
+        "dayColorString": "#fffabf",
+        "nightColorString": "#202020"
+      },
+      "foregroundColor": {
+        "dayColorString": "#008787",
+        "nightColorString": "#00bfbf"
+      }
+    },
+    "bookSelectionColoring": "FROM_THEME_BACKGROUND_ONLY",
+    "bookSelectionEpistlesByPaul": {
+      "backgroundColor": {
+        "dayColorString": "#fffabf",
+        "nightColorString": "#202020"
+      },
+      "foregroundColor": {
+        "dayColorString": "#a28d00",
+        "nightColorString": "#b9b900"
+      }
+    },
+    "bookSelectionGeneralEpistles": {
+      "backgroundColor": {
+        "dayColorString": "#fffabf",
+        "nightColorString": "#202020"
+      },
+      "foregroundColor": {
+        "dayColorString": "#6a9f2f",
+        "nightColorString": "#00c800"
+      }
+    },
+    "bookSelectionGospels": {
+      "backgroundColor": {
+        "dayColorString": "#fffabf",
+        "nightColorString": "#202020"
+      },
+      "foregroundColor": {
+        "dayColorString": "#dc5700",
+        "nightColorString": "#c44e00"
+      }
+    },
+    "bookSelectionHistoricalBooks": {
+      "backgroundColor": {
+        "dayColorString": "#ffecca",
+        "nightColorString": "#0c0c0c"
+      },
+      "foregroundColor": {
+        "dayColorString": "#854a0f",
+        "nightColorString": "#cca37a"
+      }
+    },
+    "bookSelectionMajorProphets": {
+      "backgroundColor": {
+        "dayColorString": "#ffecca",
+        "nightColorString": "#0c0c0c"
+      },
+      "foregroundColor": {
+        "dayColorString": "#8f253b",
+        "nightColorString": "#ff9fb4"
+      }
+    },
+    "bookSelectionMinorProphets": {
+      "backgroundColor": {
+        "dayColorString": "#ffecca",
+        "nightColorString": "#0c0c0c"
+      },
+      "foregroundColor": {
+        "dayColorString": "#877e2e",
+        "nightColorString": "#c9c976"
+      }
+    },
+    "bookSelectionNonCanonical": {
+      "backgroundColor": {
+        "dayColorString": "#e3d5c4",
+        "nightColorString": "#202020"
+      },
+      "foregroundColor": {
+        "dayColorString": "#7d7d7d",
+        "nightColorString": "#c0c0c0"
+      }
+    },
+    "bookSelectionPentateuch": {
+      "backgroundColor": {
+        "dayColorString": "#ffecca",
+        "nightColorString": "#0c0c0c"
+      },
+      "foregroundColor": {
+        "dayColorString": "#175188",
+        "nightColorString": "#9898c6"
+      }
+    },
+    "bookSelectionPoeticBooks": {
+      "backgroundColor": {
+        "dayColorString": "#ffecca",
+        "nightColorString": "#0c0c0c"
+      },
+      "foregroundColor": {
+        "dayColorString": "#007126",
+        "nightColorString": "#5ada85"
+      }
+    },
+    "bookSelectionRevelation": {
+      "backgroundColor": {
+        "dayColorString": "#fffabf",
+        "nightColorString": "#202020"
+      },
+      "foregroundColor": {
+        "dayColorString": "#c9282c",
+        "nightColorString": "#e36e72"
+      }
+    },
+    "contentBalloon": {
+      "color1": {
+        "dayColorString": "#c00000",
+        "nightColorString": "#c00000"
+      },
+      "color2": {
+        "dayColorString": "#008000",
+        "nightColorString": "#00b000"
+      },
+      "color3": {
+        "dayColorString": "#0000ff",
+        "nightColorString": "#0080ff"
+      },
+      "color4": {
+        "dayColorString": "#c000c0",
+        "nightColorString": "#b000b0"
+      },
+      "color5": {
+        "dayColorString": "#707070",
+        "nightColorString": "#686868"
+      },
+      "ancillaryTextColor": {
+        "dayColorString": "#646464",
+        "nightColorString": "#737373"
+      },
+      "elementWithoutBackground": {
+        "disabledState": {
+          "dayColorString": "#646464",
+          "nightColorString": "#737373"
+        },
+        "enabledState": {
+          "dayColorString": "#261000",
+          "nightColorString": "#a2a2a2"
+        },
+        "pressedState": {
+          "dayColorString": "#d88508",
+          "nightColorString": "#ffffff"
+        }
+      },
+      "foundTextColor": {
+        "dayColorString": "#d88508",
+        "nightColorString": "#ffffff"
+      },
+      "groupBackgroundColor": {
+        "dayColorString": "#cccccc",
+        "nightColorString": "#444444"
+      },
+      "highlightedBackgroundColor": {
+        "dayColorString": "#ffffff",
+        "nightColorString": "#393939"
+      },
+      "highlightedElementColor": {
+        "dayColorString": "#f7a614",
+        "nightColorString": "#b5b4b4"
+      },
+      "highlightedTextColor": {
+        "dayColorString": "#d88508",
+        "nightColorString": "#ffffff"
+      },
+      "hyperlinkTextColor": {
+        "dayColorString": "#338853",
+        "nightColorString": "#75f3a5"
+      },
+      "opaqueButton": {
+        "disabledState": {
+          "backgroundColor": {
+            "dayColorString": "#f4d7b0",
+            "nightColorString": "#1b1b1b"
+          },
+          "foregroundColor": {
+            "dayColorString": "#ad815d",
+            "nightColorString": "#434343"
+          }
+        },
+        "enabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffd59d",
+            "nightColorString": "#2c2c2c"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        },
+        "pressedState": {
+          "backgroundColor": {
+            "dayColorString": "#efb762",
+            "nightColorString": "#565656"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        }
+      },
+      "separatorColor": {
+        "dayColorString": "#664100",
+        "nightColorString": "#121212"
+      },
+      "transparentButton": {
+        "disabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffffff",
+            "nightColorString": "#ffffff"
+          },
+          "foregroundColor": {
+            "dayColorString": "#727272",
+            "nightColorString": "#434343"
+          }
+        },
+        "enabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffffff",
+            "nightColorString": "#ffffff"
+          },
+          "foregroundColor": {
+            "dayColorString": "#000000",
+            "nightColorString": "#a2a2a2"
+          }
+        },
+        "pressedState": {
+          "backgroundColor": {
+            "dayColorString": "#f0cb7c",
+            "nightColorString": "#565656"
+          },
+          "foregroundColor": {
+            "dayColorString": "#000000",
+            "nightColorString": "#a2a2a2"
+          }
+        }
+      },
+      "transparentButtonForegroundColor2": {
+        "dayColorString": "#cccccc",
+        "nightColorString": "#444444"
+      },
+      "backgroundColor": {
+        "dayColorString": "#fff7ce",
+        "nightColorString": "#2b2a2a"
+      },
+      "foregroundColor": {
+        "dayColorString": "#000000",
+        "nightColorString": "#909090"
+      }
+    },
+    "contentWindow": {
+      "color1": {
+        "dayColorString": "#c00000",
+        "nightColorString": "#c00000"
+      },
+      "color2": {
+        "dayColorString": "#008000",
+        "nightColorString": "#00b000"
+      },
+      "color3": {
+        "dayColorString": "#0000ff",
+        "nightColorString": "#0080ff"
+      },
+      "color4": {
+        "dayColorString": "#c000c0",
+        "nightColorString": "#b000b0"
+      },
+      "color5": {
+        "dayColorString": "#707070",
+        "nightColorString": "#686868"
+      },
+      "ancillaryTextColor": {
+        "dayColorString": "#646464",
+        "nightColorString": "#737373"
+      },
+      "elementWithoutBackground": {
+        "disabledState": {
+          "dayColorString": "#646464",
+          "nightColorString": "#737373"
+        },
+        "enabledState": {
+          "dayColorString": "#261000",
+          "nightColorString": "#a2a2a2"
+        },
+        "pressedState": {
+          "dayColorString": "#d88508",
+          "nightColorString": "#ffffff"
+        }
+      },
+      "foundTextColor": {
+        "dayColorString": "#d88508",
+        "nightColorString": "#ffffff"
+      },
+      "groupBackgroundColor": {
+        "dayColorString": "#cccccc",
+        "nightColorString": "#444444"
+      },
+      "highlightedBackgroundColor": {
+        "dayColorString": "#ffffff",
+        "nightColorString": "#393939"
+      },
+      "highlightedElementColor": {
+        "dayColorString": "#fd5400",
+        "nightColorString": "#b5b4b4"
+      },
+      "highlightedTextColor": {
+        "dayColorString": "#d88508",
+        "nightColorString": "#444444"
+      },
+      "hyperlinkTextColor": {
+        "dayColorString": "#338853",
+        "nightColorString": "#75f3a5"
+      },
+      "opaqueButton": {
+        "disabledState": {
+          "backgroundColor": {
+            "dayColorString": "#f4d7b0",
+            "nightColorString": "#1b1b1b"
+          },
+          "foregroundColor": {
+            "dayColorString": "#ad815d",
+            "nightColorString": "#434343"
+          }
+        },
+        "enabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffd59d",
+            "nightColorString": "#2c2c2c"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        },
+        "pressedState": {
+          "backgroundColor": {
+            "dayColorString": "#efb762",
+            "nightColorString": "#565656"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        }
+      },
+      "separatorColor": {
+        "dayColorString": "#664100",
+        "nightColorString": "#545454"
+      },
+      "transparentButton": {
+        "disabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffffff",
+            "nightColorString": "#ffffff"
+          },
+          "foregroundColor": {
+            "dayColorString": "#ad815d",
+            "nightColorString": "#434343"
+          }
+        },
+        "enabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffffff",
+            "nightColorString": "#ffffff"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        },
+        "pressedState": {
+          "backgroundColor": {
+            "dayColorString": "#efb762",
+            "nightColorString": "#565656"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        }
+      },
+      "transparentButtonForegroundColor2": {
+        "dayColorString": "#cccccc",
+        "nightColorString": "#444444"
+      },
+      "backgroundColor": {
+        "dayColorString": "#ffecca",
+        "nightColorString": "#131313"
+      },
+      "foregroundColor": {
+        "dayColorString": "#000000",
+        "nightColorString": "#909090"
+      }
+    },
+    "interfacePanel": {
+      "ancillaryTextColor": {
+        "dayColorString": "#646464",
+        "nightColorString": "#737373"
+      },
+      "elementWithoutBackground": {
+        "disabledState": {
+          "dayColorString": "#646464",
+          "nightColorString": "#737373"
+        },
+        "enabledState": {
+          "dayColorString": "#261000",
+          "nightColorString": "#a2a2a2"
+        },
+        "pressedState": {
+          "dayColorString": "#d88508",
+          "nightColorString": "#ffffff"
+        }
+      },
+      "foundTextColor": {
+        "dayColorString": "#d88508",
+        "nightColorString": "#ffffff"
+      },
+      "groupBackgroundColor": {
+        "dayColorString": "#ffda8f",
+        "nightColorString": "#2a2a2a"
+      },
+      "highlightedBackgroundColor": {
+        "dayColorString": "#fff7d6",
+        "nightColorString": "#393939"
+      },
+      "highlightedElementColor": {
+        "dayColorString": "#f7a614",
+        "nightColorString": "#b5b4b4"
+      },
+      "highlightedTextColor": {
+        "dayColorString": "#d88508",
+        "nightColorString": "#ffffff"
+      },
+      "hyperlinkTextColor": {
+        "dayColorString": "#338853",
+        "nightColorString": "#75f3a5"
+      },
+      "opaqueButton": {
+        "disabledState": {
+          "backgroundColor": {
+            "dayColorString": "#fdde9d",
+            "nightColorString": "#1b1b1b"
+          },
+          "foregroundColor": {
+            "dayColorString": "#ad815d",
+            "nightColorString": "#434343"
+          }
+        },
+        "enabledState": {
+          "backgroundColor": {
+            "dayColorString": "#fdde9d",
+            "nightColorString": "#2c2c2c"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        },
+        "pressedState": {
+          "backgroundColor": {
+            "dayColorString": "#dd9f41",
+            "nightColorString": "#565656"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        }
+      },
+      "separatorColor": {
+        "dayColorString": "#f3b54c",
+        "nightColorString": "#424242"
+      },
+      "transparentButton": {
+        "disabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffffff",
+            "nightColorString": "#ffffff"
+          },
+          "foregroundColor": {
+            "dayColorString": "#ad815d",
+            "nightColorString": "#434343"
+          }
+        },
+        "enabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffffff",
+            "nightColorString": "#ffffff"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        },
+        "pressedState": {
+          "backgroundColor": {
+            "dayColorString": "#efb762",
+            "nightColorString": "#565656"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        }
+      },
+      "transparentButtonForegroundColor2": {
+        "dayColorString": "#763b00",
+        "nightColorString": "#a7a7a7"
+      },
+      "backgroundColor": {
+        "dayColorString": "#fdde9d",
+        "nightColorString": "#262626"
+      },
+      "foregroundColor": {
+        "dayColorString": "#000000",
+        "nightColorString": "#909090"
+      }
+    },
+    "interfaceWindow": {
+      "ancillaryTextColor": {
+        "dayColorString": "#646464",
+        "nightColorString": "#737373"
+      },
+      "elementWithoutBackground": {
+        "disabledState": {
+          "dayColorString": "#998b7f",
+          "nightColorString": "#434343"
+        },
+        "enabledState": {
+          "dayColorString": "#261000",
+          "nightColorString": "#a2a2a2"
+        },
+        "pressedState": {
+          "dayColorString": "#d88508",
+          "nightColorString": "#ffffff"
+        }
+      },
+      "foundTextColor": {
+        "dayColorString": "#d88508",
+        "nightColorString": "#ffffff"
+      },
+      "groupBackgroundColor": {
+        "dayColorString": "#fce8c3",
+        "nightColorString": "#171717"
+      },
+      "highlightedBackgroundColor": {
+        "dayColorString": "#fffdfa",
+        "nightColorString": "#393939"
+      },
+      "highlightedElementColor": {
+        "dayColorString": "#fd5400",
+        "nightColorString": "#b5b4b4"
+      },
+      "highlightedTextColor": {
+        "dayColorString": "#d88508",
+        "nightColorString": "#ffffff"
+      },
+      "hyperlinkTextColor": {
+        "dayColorString": "#338853",
+        "nightColorString": "#75f3a5"
+      },
+      "opaqueButton": {
+        "disabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffecca",
+            "nightColorString": "#0c0c0c"
+          },
+          "foregroundColor": {
+            "dayColorString": "#998b7f",
+            "nightColorString": "#434343"
+          }
+        },
+        "enabledState": {
+          "backgroundColor": {
+            "dayColorString": "#d88508",
+            "nightColorString": "#565656"
+          },
+          "foregroundColor": {
+            "dayColorString": "#ffffff",
+            "nightColorString": "#f2f2f2"
+          }
+        },
+        "pressedState": {
+          "backgroundColor": {
+            "dayColorString": "#b86f00",
+            "nightColorString": "#6e6e6e"
+          },
+          "foregroundColor": {
+            "dayColorString": "#ffffff",
+            "nightColorString": "#ffffff"
+          }
+        }
+      },
+      "separatorColor": {
+        "dayColorString": "#664100",
+        "nightColorString": "#4d4d4d"
+      },
+      "transparentButton": {
+        "disabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffffff",
+            "nightColorString": "#ffffff"
+          },
+          "foregroundColor": {
+            "dayColorString": "#998b7f",
+            "nightColorString": "#434343"
+          }
+        },
+        "enabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffffff",
+            "nightColorString": "#ffffff"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        },
+        "pressedState": {
+          "backgroundColor": {
+            "dayColorString": "#efb762",
+            "nightColorString": "#565656"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        }
+      },
+      "transparentButtonForegroundColor2": {
+        "dayColorString": "#261000",
+        "nightColorString": "#a2a2a2"
+      },
+      "backgroundColor": {
+        "dayColorString": "#ffecca",
+        "nightColorString": "#0c0c0c"
+      },
+      "foregroundColor": {
+        "dayColorString": "#000000",
+        "nightColorString": "#909090"
+      }
+    },
+    "mainWindowControls": {
+      "ancillaryTextColor": {
+        "dayColorString": "#404040",
+        "nightColorString": "#444444"
+      },
+      "elementWithoutBackground": {
+        "disabledState": {
+          "dayColorString": "#ad815d",
+          "nightColorString": "#434343"
+        },
+        "enabledState": {
+          "dayColorString": "#261000",
+          "nightColorString": "#a2a2a2"
+        },
+        "pressedState": {
+          "dayColorString": "#261000",
+          "nightColorString": "#a2a2a2"
+        }
+      },
+      "foundTextColor": {
+        "dayColorString": "#cccccc",
+        "nightColorString": "#444444"
+      },
+      "groupBackgroundColor": {
+        "dayColorString": "#cccccc",
+        "nightColorString": "#444444"
+      },
+      "highlightedBackgroundColor": {
+        "dayColorString": "#ebd067",
+        "nightColorString": "#444444"
+      },
+      "highlightedElementColor": {
+        "dayColorString": "#f7a614",
+        "nightColorString": "#b5b4b4"
+      },
+      "highlightedTextColor": {
+        "dayColorString": "#261000",
+        "nightColorString": "#a2a2a2"
+      },
+      "hyperlinkTextColor": {
+        "dayColorString": "#cccccc",
+        "nightColorString": "#444444"
+      },
+      "opaqueButton": {
+        "disabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffe588",
+            "nightColorString": "#313131"
+          },
+          "foregroundColor": {
+            "dayColorString": "#ad815d",
+            "nightColorString": "#434343"
+          }
+        },
+        "enabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffe588",
+            "nightColorString": "#313131"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        },
+        "pressedState": {
+          "backgroundColor": {
+            "dayColorString": "#efb762",
+            "nightColorString": "#565656"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        }
+      },
+      "separatorColor": {
+        "dayColorString": "#ffe588",
+        "nightColorString": "#313131"
+      },
+      "transparentButton": {
+        "disabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffeba4",
+            "nightColorString": "#313131"
+          },
+          "foregroundColor": {
+            "dayColorString": "#ad815d",
+            "nightColorString": "#434343"
+          }
+        },
+        "enabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffeba4",
+            "nightColorString": "#313131"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        },
+        "pressedState": {
+          "backgroundColor": {
+            "dayColorString": "#efb762",
+            "nightColorString": "#565656"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        }
+      },
+      "transparentButtonForegroundColor2": {
+        "dayColorString": "#cccccc",
+        "nightColorString": "#444444"
+      },
+      "backgroundColor": {
+        "dayColorString": "#f7f0d4",
+        "nightColorString": "#0e0e0e"
+      },
+      "foregroundColor": {
+        "dayColorString": "#000000",
+        "nightColorString": "#909090"
+      }
+    },
+    "windowHeader": {
+      "ancillaryTextColor": {
+        "dayColorString": "#909090",
+        "nightColorString": "#444444"
+      },
+      "elementWithoutBackground": {
+        "disabledState": {
+          "dayColorString": "#cccccc",
+          "nightColorString": "#444444"
+        },
+        "enabledState": {
+          "dayColorString": "#cccccc",
+          "nightColorString": "#444444"
+        },
+        "pressedState": {
+          "dayColorString": "#cccccc",
+          "nightColorString": "#444444"
+        }
+      },
+      "foundTextColor": {
+        "dayColorString": "#cccccc",
+        "nightColorString": "#444444"
+      },
+      "groupBackgroundColor": {
+        "dayColorString": "#cccccc",
+        "nightColorString": "#444444"
+      },
+      "highlightedBackgroundColor": {
+        "dayColorString": "#ffffff",
+        "nightColorString": "#393939"
+      },
+      "highlightedElementColor": {
+        "dayColorString": "#f7a614",
+        "nightColorString": "#b5b4b4"
+      },
+      "highlightedTextColor": {
+        "dayColorString": "#111111",
+        "nightColorString": "#ffffff"
+      },
+      "hyperlinkTextColor": {
+        "dayColorString": "#cccccc",
+        "nightColorString": "#444444"
+      },
+      "opaqueButton": {
+        "disabledState": {
+          "backgroundColor": {
+            "dayColorString": "#f4d7b0",
+            "nightColorString": "#1b1b1b"
+          },
+          "foregroundColor": {
+            "dayColorString": "#ad815d",
+            "nightColorString": "#434343"
+          }
+        },
+        "enabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffd59d",
+            "nightColorString": "#2c2c2c"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        },
+        "pressedState": {
+          "backgroundColor": {
+            "dayColorString": "#efb762",
+            "nightColorString": "#565656"
+          },
+          "foregroundColor": {
+            "dayColorString": "#261000",
+            "nightColorString": "#a2a2a2"
+          }
+        }
+      },
+      "separatorColor": {
+        "dayColorString": "#ffe588",
+        "nightColorString": "#313131"
+      },
+      "transparentButton": {
+        "disabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffffff",
+            "nightColorString": "#ffffff"
+          },
+          "foregroundColor": {
+            "dayColorString": "#b7b7b7",
+            "nightColorString": "#434343"
+          }
+        },
+        "enabledState": {
+          "backgroundColor": {
+            "dayColorString": "#ffffff",
+            "nightColorString": "#ffffff"
+          },
+          "foregroundColor": {
+            "dayColorString": "#111111",
+            "nightColorString": "#a2a2a2"
+          }
+        },
+        "pressedState": {
+          "backgroundColor": {
+            "dayColorString": "#efb762",
+            "nightColorString": "#565656"
+          },
+          "foregroundColor": {
+            "dayColorString": "#111111",
+            "nightColorString": "#a2a2a2"
+          }
+        }
+      },
+      "transparentButtonForegroundColor2": {
+        "dayColorString": "#cccccc",
+        "nightColorString": "#444444"
+      },
+      "backgroundColor": {
+        "dayColorString": "#ffe588",
+        "nightColorString": "#313131"
+      },
+      "foregroundColor": {
+        "dayColorString": "#000000",
+        "nightColorString": "#909090"
+      }
+    }
+  },
+  "bibleTextAppearance": {
+    "activatedHyperlinkBackgroundColor": {
+      "dayColorString": "#ffff00",
+      "nightColorString": "#004000"
+    },
+    "backgroundColor": {
+      "dayColorString": "#ffddb1",
+      "nightColorString": "#111111"
+    },
+    "backgroundColorOpacity": 50,
+    "bookTitleSpacing": 10.0,
+    "bookTitleTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#9c3323",
+        "nightColorString": "#ffc000"
+      },
+      "fontName": "Tahoma",
+      "isBold": true,
+      "isFixedUnderlined": false,
+      "isItalic": false,
+      "isUnderlined": false,
+      "textSize": 27.0
+    },
+    "bookmarkCategoryColors": [
+      {
+        "dayColorString": "#f2ed84",
+        "nightColorString": "#74440a"
+      },
+      {
+        "dayColorString": "#ffc8c6",
+        "nightColorString": "#500000"
+      },
+      {
+        "dayColorString": "#fad3b0",
+        "nightColorString": "#522b07"
+      },
+      {
+        "dayColorString": "#fffac3",
+        "nightColorString": "#4b4700"
+      },
+      {
+        "dayColorString": "#d5ffa9",
+        "nightColorString": "#316002"
+      },
+      {
+        "dayColorString": "#aeffd1",
+        "nightColorString": "#065945"
+      },
+      {
+        "dayColorString": "#b8fffa",
+        "nightColorString": "#0c5b63"
+      },
+      {
+        "dayColorString": "#a6c1ff",
+        "nightColorString": "#001454"
+      },
+      {
+        "dayColorString": "#ebbdff",
+        "nightColorString": "#45004c"
+      },
+      {
+        "dayColorString": "#fdadd6",
+        "nightColorString": "#530024"
+      },
+      {
+        "dayColorString": "#8c871e",
+        "nightColorString": "#411100"
+      },
+      {
+        "dayColorString": "#996260",
+        "nightColorString": "#4a3232"
+      },
+      {
+        "dayColorString": "#946d4a",
+        "nightColorString": "#624c4c"
+      },
+      {
+        "dayColorString": "#99945d",
+        "nightColorString": "#322e00"
+      },
+      {
+        "dayColorString": "#6f9943",
+        "nightColorString": "#002d00"
+      },
+      {
+        "dayColorString": "#48996b",
+        "nightColorString": "#002612"
+      },
+      {
+        "dayColorString": "#529994",
+        "nightColorString": "#002830"
+      },
+      {
+        "dayColorString": "#405b99",
+        "nightColorString": "#191937"
+      },
+      {
+        "dayColorString": "#855799",
+        "nightColorString": "#2c0033"
+      },
+      {
+        "dayColorString": "#974770",
+        "nightColorString": "#361919"
+      }
+    ],
+    "bookmarkCategoryTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#5e1f02",
+        "nightColorString": "#a97f59"
+      },
+      "fontName": "Droid Sans",
+      "isBold": true,
+      "isItalic": false,
+      "isUnderlined": false,
+      "textSize": 14.0
+    },
+    "bookmarkCommentLinkTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#107c58",
+        "nightColorString": "#4c8f78"
+      },
+      "fontName": "Droid Sans",
+      "isBold": false,
+      "isItalic": false,
+      "isUnderlined": false,
+      "textSize": 15.0
+    },
+    "bookmarkCommentTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#2f2f2f",
+        "nightColorString": "#8e8e8e"
+      },
+      "fontName": "Droid Sans",
+      "isBold": false,
+      "isItalic": false,
+      "isUnderlined": false,
+      "textSize": 15.0
+    },
+    "bookmarkInfoIndent": 9,
+    "bookmarkMarkerWidth": 10,
+    "chapterNumberSpacing": 15.0,
+    "chapterTitleTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#007070",
+        "nightColorString": "#00b0b0"
+      },
+      "fontName": "Tahoma",
+      "isBold": true,
+      "isItalic": false,
+      "isUnderlined": false,
+      "textSize": 21.0
+    },
+    "crossReferencesTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#107c58",
+        "nightColorString": "#1fb482"
+      },
+      "fontName": "Tahoma",
+      "isBold": false,
+      "isItalic": false,
+      "isUnderlined": false,
+      "textSize": 11.5
+    },
+    "emphasisTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#000000",
+        "nightColorString": "#e7e7e7"
+      },
+      "fontName": "Tahoma",
+      "isBold": false,
+      "isItalic": true,
+      "isUnderlined": false,
+      "textSize": 15.5
+    },
+    "emphasizedWordsOfJesusTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#c00000",
+        "nightColorString": "#ff6000"
+      },
+      "fontName": "Tahoma",
+      "isBold": false,
+      "isItalic": true,
+      "isUnderlined": false,
+      "textSize": 15.5
+    },
+    "footnoteMarkerTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#0064b5",
+        "nightColorString": "#356f9d"
+      },
+      "fontName": "Tahoma",
+      "isBold": true,
+      "isItalic": false,
+      "isUnderlined": false,
+      "textSize": 11.5
+    },
+    "horizontalIndents": 25.0,
+    "horizontalMargins": 6.0,
+    "insertedWordTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#888888",
+        "nightColorString": "#575757"
+      },
+      "fontName": "Tahoma",
+      "isBold": false,
+      "isItalic": false,
+      "isUnderlined": false,
+      "textSize": 15.5
+    },
+    "insertedWordsOfJesusTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#6f3f3f",
+        "nightColorString": "#873524"
+      },
+      "fontName": "Tahoma",
+      "isBold": false,
+      "isItalic": false,
+      "isUnderlined": false,
+      "textSize": 15.5
+    },
+    "introductionTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#78443c",
+        "nightColorString": "#a99041"
+      },
+      "fontName": "Tahoma",
+      "isBold": true,
+      "isFixedUnderlined": true,
+      "isItalic": false,
+      "isUnderlined": true,
+      "textSize": 14.0
+    },
+    "isBookmarkCommentBackgroundColored": true,
+    "isShowingOldPaperBackground": false,
+    "isShowingWornEdges": false,
+    "isUsingSubheadingStyleFromModules": false,
+    "linesSpacing": 0.9,
+    "noteTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#7a8080",
+        "nightColorString": "#7a8ba5"
+      },
+      "fontName": "Tahoma",
+      "isBold": false,
+      "isItalic": true,
+      "isUnderlined": false,
+      "textSize": 12.5
+    },
+    "paragraphFirstLineIndent": 0.0,
+    "paragraphSpacing": 10.0,
+    "readingPlanColor": {
+      "dayColorString": "#ff2000",
+      "nightColorString": "#a01500"
+    },
+    "remarkMarkerTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#cc4200",
+        "nightColorString": "#c55a3d"
+      },
+      "fontName": "Tahoma",
+      "isBold": true,
+      "isItalic": false,
+      "isUnderlined": false,
+      "textSize": 11.5
+    },
+    "selectedTextBackgroundColor": {
+      "dayColorString": "#ffffcc",
+      "nightColorString": "#404040"
+    },
+    "strongNumbersTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#107c58",
+        "nightColorString": "#1fb482"
+      },
+      "fontName": "Tahoma",
+      "isBold": false,
+      "isItalic": false,
+      "isUnderlined": false,
+      "textSize": 11.5
+    },
+    "subheadingHyperlinkTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#800000",
+        "nightColorString": "#b07c4d"
+      },
+      "fontName": "Tahoma",
+      "isBold": true,
+      "isItalic": false,
+      "isUnderlined": true,
+      "textSize": 13.0
+    },
+    "subheadingSpacing": 10.0,
+    "subheadingTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#800000",
+        "nightColorString": "#b07c4d"
+      },
+      "fontName": "Tahoma",
+      "isBold": true,
+      "isItalic": false,
+      "isUnderlined": false,
+      "textSize": 13.0
+    },
+    "subheadingWithHyperlinksTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#800000",
+        "nightColorString": "#b07c4d"
+      },
+      "fontName": "Tahoma",
+      "isBold": true,
+      "isItalic": false,
+      "isUnderlined": false,
+      "textSize": 13.0
+    },
+    "takingBibleWindowColorsFromAnotherTheme": false,
+    "takingBibleWindowFontsAndSpacingFromAnotherTheme": false,
+    "underlineColors": [
+      {
+        "dayColorString": "#000000",
+        "nightColorString": "#ffffff"
+      },
+      {
+        "dayColorString": "#c00000",
+        "nightColorString": "#eb6a35"
+      },
+      {
+        "dayColorString": "#568a1f",
+        "nightColorString": "#7fec0c"
+      },
+      {
+        "dayColorString": "#08737d",
+        "nightColorString": "#16e1d2"
+      },
+      {
+        "dayColorString": "#2f2f2f",
+        "nightColorString": "#999999"
+      },
+      {
+        "dayColorString": "#5a0000",
+        "nightColorString": "#850400"
+      },
+      {
+        "dayColorString": "#002400",
+        "nightColorString": "#198600"
+      },
+      {
+        "dayColorString": "#002731",
+        "nightColorString": "#007b6c"
+      }
+    ],
+    "underlineThickness": 2,
+    "userDefinedCrossReferencesTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#3d0580",
+        "nightColorString": "#7c6098"
+      },
+      "fontName": "Tahoma",
+      "isBold": false,
+      "isItalic": false,
+      "isUnderlined": false,
+      "textSize": 11.5
+    },
+    "verseNumberTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#107c58",
+        "nightColorString": "#1fb482"
+      },
+      "fontName": "Tahoma",
+      "isBold": true,
+      "isItalic": false,
+      "isUnderlined": false,
+      "textSize": 12.5
+    },
+    "verseSpacing": 0.0,
+    "verseTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#000000",
+        "nightColorString": "#909090"
+      },
+      "fontName": "Tahoma",
+      "isBold": false,
+      "isItalic": false,
+      "isUnderlined": false,
+      "textSize": 15.5
+    },
+    "wordsOfJesusTextStyle": {
+      "dayAndNightColor": {
+        "dayColorString": "#910000",
+        "nightColorString": "#c96c59"
+      },
+      "fontName": "Tahoma",
+      "isBold": false,
+      "isItalic": false,
+      "isUnderlined": false,
+      "textSize": 15.5
+    }
+  }
+}

@@ -1,0 +1,20 @@
+name: MyBibleMP
+options:
+  bundleIdPrefix: app.rebuild
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  MyBibleMP:
+    type: application
+    platform: iOS
+    sources:
+      - path: MyBibleMP
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.rebuild.mybiblemp
+        PRODUCT_NAME: MyBibleMP
+        SWIFT_VERSION: 5.0
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_CFBundleDisplayName: MyBible MP
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        GENERATE_INFOPLIST_FILE: YES

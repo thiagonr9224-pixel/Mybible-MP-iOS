@@ -1,0 +1,135 @@
+# Bible book name aliases (tr) for reference recognition.
+# book_number -> list of abbreviations / names.
+# Loaded on demand from book_names.tr.yaml
+10:
+  - Yar
+20:
+  - Çık
+30:
+  - Lev
+40:
+  - Say
+50:
+  - Yas
+60:
+  - Yşu
+70:
+  - Hâk
+80:
+  - Rut
+90:
+  - 1Sa
+100:
+  - 2Sa
+110:
+  - 1Kr
+120:
+  - 2Kr
+130:
+  - 1Ta
+140:
+  - 2Ta
+150:
+  - Ezr
+160:
+  - Neh
+190:
+  - Est
+220:
+  - Eyü
+230:
+  - Mez
+240:
+  - Özd
+250:
+  - Vai
+260:
+  - Ezg
+290:
+  - Yşa
+300:
+  - Yer
+310:
+  - Ağı
+330:
+  - Hez
+340:
+  - Dan
+350:
+  - Hoş
+360:
+  - Yoe
+370:
+  - Amo
+380:
+  - Ova
+390:
+  - Yun
+400:
+  - Mik
+410:
+  - Nah
+420:
+  - Hab
+430:
+  - Sef
+440:
+  - Hag
+450:
+  - Zek
+460:
+  - Mal
+470:
+  - Mat
+480:
+  - Mar
+490:
+  - Luk
+500:
+  - Yu
+510:
+  - Elç
+520:
+  - Rom
+530:
+  - 1Ko
+540:
+  - 2Ko
+550:
+  - Gal
+560:
+  - Ef
+570:
+  - Flp
+580:
+  - Kol
+590:
+  - 1Se
+600:
+  - 2Se
+610:
+  - 1Ti
+620:
+  - 2Ti
+630:
+  - Tit
+640:
+  - Flm
+650:
+  - İbr
+660:
+  - Yak
+670:
+  - 1Pe
+680:
+  - 2Pe
+690:
+  - 1Yu
+700:
+  - 2Yu
+710:
+  - 3Yu
+720:
+  - Yah
+730:
+  - Va

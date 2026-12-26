@@ -1,0 +1,149 @@
+# Bible book name aliases (fi) for reference recognition.
+# book_number -> list of abbreviations / names.
+# Loaded on demand from book_names.fi.yaml
+10:
+  - 1. Moos
+20:
+  - 2. Moos
+30:
+  - 3. Moos
+40:
+  - 4. Moos
+50:
+  - 5. Moos
+60:
+  - Joos
+70:
+  - Tuom
+80:
+  - Ruut
+90:
+  - 1. Sam
+100:
+  - 2. Sam
+110:
+  - 1. Kun
+120:
+  - 2. Kun
+130:
+  - 1. Aik
+140:
+  - 2. Aik
+150:
+  - Esra
+160:
+  - Neh
+170:
+  - Tob
+190:
+  - Est
+220:
+  - Job
+230:
+  - Ps
+  - Psalmi
+  - Psalmit
+240:
+  - Sananl
+250:
+  - Saarn
+260:
+  - Laul. l
+280:
+  - Sir
+290:
+  - Jes
+300:
+  - Jer
+310:
+  - Valit
+320:
+  - Bar
+330:
+  - Hes
+340:
+  - Dan
+350:
+  - Hoos
+360:
+  - Joel
+370:
+  - Aam
+380:
+  - Ob
+390:
+  - Joona
+400:
+  - Miika
+410:
+  - Nah
+420:
+  - Hab
+430:
+  - Sef
+440:
+  - Hagg
+450:
+  - Sak
+460:
+  - Mal
+462:
+  - 1. Makk
+464:
+  - 2. Makk
+466:
+  - 3. Makk
+470:
+  - Matt
+480:
+  - Mark
+490:
+  - Luuk
+500:
+  - Joh
+510:
+  - Ap. t
+520:
+  - Room
+530:
+  - 1. Kor
+540:
+  - 2. Kor
+550:
+  - Gal
+560:
+  - Ef
+570:
+  - Fil
+580:
+  - Kol
+590:
+  - 1. Tess
+600:
+  - 2. Tess
+610:
+  - 1. Tim
+620:
+  - 2. Tim
+630:
+  - Tit
+640:
+  - Filem
+650:
+  - Hepr
+660:
+  - Jaak
+670:
+  - 1. Piet
+680:
+  - 2. Piet
+690:
+  - 1. Joh
+700:
+  - 2. Joh
+710:
+  - 3. Joh
+720:
+  - Juud
+730:
+  - Ilm

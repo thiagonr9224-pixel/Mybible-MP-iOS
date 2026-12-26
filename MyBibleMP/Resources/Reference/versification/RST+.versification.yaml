@@ -1,0 +1,693 @@
+# RST+ ↔ KJV+ verse versification (bundled well-known profile).
+# Source of truth in git. Verified/extended against emulator modules
+# KJV+.SQLite3 and RST+.SQLite3 (Strong's-tagged texts).
+# Sparse; identity chapters omitted.
+# Psalm titles use pivot verse 0 (abstract); KJV+ stores title+v1 merged in verse 1.
+# Modules with INFO russian_numbering=true bind to profile "RST+".
+# Book keys are KJV+ BOOKS.short_name (modules-format Eng).
+schema_version: 1
+pivot_id: KJV+
+mappings:
+  Lev:
+    - section:
+        native_to_pivot:
+          from: 14:55
+          to: 14:55-14:56
+        pivot_to_native:
+          from: 14:55-14:56
+          to: 14:55
+        note: RST+ merges KJV+ 14:55-56
+    - section:
+        native: 14:56
+        pivot: 14:57
+  Num:
+    - section:
+        native: 13:1
+        pivot: 12:16
+        note: KJV+ 12:16 is RST+ 13:1
+    - section:
+        native: 13:2-13:34
+        pivot: 13:1-13:33
+    - section:
+        native: 30:1
+        pivot: 29:40
+        note: KJV+ 29:40 is RST+ 30:1
+    - section:
+        native: 30:2-30:17
+        pivot: 30:1-30:16
+  Josh:
+    - section:
+        native: 5:16
+        pivot: 6:1
+        note: KJV+ 6:1 is RST+ 5:16
+    - section:
+        native: 6:1-6:26
+        pivot: 6:2-6:27
+  1Sam:
+    - section:
+        native_to_pivot:
+          from: 20:42-20:43
+          to: 20:42
+        pivot_to_native:
+          from: 20:42
+          to: 20:42-20:43
+        note: RST+ splits KJV+ 20:42
+    - section:
+        native: 24:1
+        pivot: 23:29
+        note: KJV+ 23:29 is RST+ 24:1
+    - section:
+        native: 24:2-24:23
+        pivot: 24:1-24:22
+  Job:
+    - section:
+        native: 39:31-39:35
+        pivot: 40:1-40:5
+    - section:
+        native: 40:1-40:19
+        pivot: 40:6-40:24
+    - section:
+        native: 40:20-40:27
+        pivot: 41:1-41:8
+    - section:
+        native: 41:1-41:26
+        pivot: 41:9-41:34
+  Ps:
+    - section:
+        native: 3:1-3:9
+        pivot: 3:0-3:8
+    - section:
+        native: 4:1-4:9
+        pivot: 4:0-4:8
+    - section:
+        native: 5:1-5:13
+        pivot: 5:0-5:12
+    - section:
+        native: 6:1-6:11
+        pivot: 6:0-6:10
+    - section:
+        native: 7:1-7:18
+        pivot: 7:0-7:17
+    - section:
+        native: 8:1-8:10
+        pivot: 8:0-8:9
+    - section:
+        native: 9:1-9:21
+        pivot: 9:0-9:20
+    - section:
+        native: 9:22-9:39
+        pivot: 10:1-10:18
+        note: RST Psalm 9 continues with KJV+ Psalm 10.
+    - section:
+        native: 10:0-10:7
+        pivot: 11:0-11:7
+    - section:
+        native: 11:1-11:9
+        pivot: 12:0-12:8
+    - section:
+        native: 12:1-12:5
+        pivot: 13:0-13:4
+    - section:
+        native_to_pivot:
+          from: 12:6
+          to: 13:5-13:6
+        pivot_to_native:
+          from: 13:5-13:6
+          to: 12:6
+        note: RST Psalm 12:6 holds both KJV+ 13:5 and 13:6.
+    - section:
+        native: 13:0-13:7
+        pivot: 14:0-14:7
+    - section:
+        native: 14:0-14:5
+        pivot: 15:0-15:5
+    - section:
+        native: 15:0-15:11
+        pivot: 16:0-16:11
+    - section:
+        native: 16:0-16:15
+        pivot: 17:0-17:15
+    - section:
+        native: 17:1-17:51
+        pivot: 18:0-18:50
+    - section:
+        native: 18:1-18:15
+        pivot: 19:0-19:14
+    - section:
+        native: 19:1-19:10
+        pivot: 20:0-20:9
+    - section:
+        native: 20:1-20:14
+        pivot: 21:0-21:13
+    - section:
+        native: 21:1-21:32
+        pivot: 22:0-22:31
+    - section:
+        native: 22:0-22:6
+        pivot: 23:0-23:6
+    - section:
+        native: 23:0-23:10
+        pivot: 24:0-24:10
+    - section:
+        native: 24:0-24:22
+        pivot: 25:0-25:22
+    - section:
+        native: 25:0-25:12
+        pivot: 26:0-26:12
+    - section:
+        native: 26:0-26:14
+        pivot: 27:0-27:14
+    - section:
+        native: 27:0-27:9
+        pivot: 28:0-28:9
+    - section:
+        native: 28:0-28:11
+        pivot: 29:0-29:11
+    - section:
+        native: 29:1-29:13
+        pivot: 30:0-30:12
+    - section:
+        native: 30:1-30:25
+        pivot: 31:0-31:24
+    - section:
+        native: 31:0-31:11
+        pivot: 32:0-32:11
+    - section:
+        native: 32:0-32:22
+        pivot: 33:0-33:22
+    - section:
+        native: 33:1-33:23
+        pivot: 34:0-34:22
+    - section:
+        native: 34:0-34:28
+        pivot: 35:0-35:28
+    - section:
+        native: 35:1-35:13
+        pivot: 36:0-36:12
+    - section:
+        native: 36:0-36:40
+        pivot: 37:0-37:40
+    - section:
+        native: 37:1-37:23
+        pivot: 38:0-38:22
+    - section:
+        native: 38:1-38:14
+        pivot: 39:0-39:13
+    - section:
+        native: 39:1-39:18
+        pivot: 40:0-40:17
+    - section:
+        native: 40:1-40:14
+        pivot: 41:0-41:13
+    - section:
+        native: 41:1-41:12
+        pivot: 42:0-42:11
+    - section:
+        native: 42:0-42:5
+        pivot: 43:0-43:5
+    - section:
+        native: 43:1-43:27
+        pivot: 44:0-44:26
+    - section:
+        native: 44:1-44:18
+        pivot: 45:0-45:17
+    - section:
+        native: 45:1-45:12
+        pivot: 46:0-46:11
+    - section:
+        native: 46:1-46:10
+        pivot: 47:0-47:9
+    - section:
+        native: 47:1-47:15
+        pivot: 48:0-48:14
+    - section:
+        native: 48:1-48:21
+        pivot: 49:0-49:20
+    - section:
+        native: 49:0-49:23
+        pivot: 50:0-50:23
+    - section:
+        native_to_pivot:
+          from: 50:1-50:2
+          to: 51:0
+        pivot_to_native:
+          from: 51:0
+          to: 50:1-50:2
+        note: RST stores the title of KJV+ Psalm 51 as verses 1-2.
+    - section:
+        native: 50:3-50:21
+        pivot: 51:1-51:19
+    - section:
+        native_to_pivot:
+          from: 51:1-51:2
+          to: 52:0
+        pivot_to_native:
+          from: 52:0
+          to: 51:1-51:2
+        note: RST stores the title of KJV+ Psalm 52 as verses 1-2.
+    - section:
+        native: 51:3-51:11
+        pivot: 52:1-52:9
+    - section:
+        native: 52:1-52:7
+        pivot: 53:0-53:6
+    - section:
+        native_to_pivot:
+          from: 53:1-53:2
+          to: 54:0
+        pivot_to_native:
+          from: 54:0
+          to: 53:1-53:2
+        note: RST stores the title of KJV+ Psalm 54 as verses 1-2.
+    - section:
+        native: 53:3-53:9
+        pivot: 54:1-54:7
+    - section:
+        native: 54:1-54:24
+        pivot: 55:0-55:23
+    - section:
+        native: 55:1-55:14
+        pivot: 56:0-56:13
+    - section:
+        native: 56:1-56:12
+        pivot: 57:0-57:11
+    - section:
+        native: 57:1-57:12
+        pivot: 58:0-58:11
+    - section:
+        native: 58:1-58:18
+        pivot: 59:0-59:17
+    - section:
+        native_to_pivot:
+          from: 59:1-59:2
+          to: 60:0
+        pivot_to_native:
+          from: 60:0
+          to: 59:1-59:2
+        note: RST stores the title of KJV+ Psalm 60 as verses 1-2.
+    - section:
+        native: 59:3-59:14
+        pivot: 60:1-60:12
+    - section:
+        native: 60:1-60:9
+        pivot: 61:0-61:8
+    - section:
+        native: 61:1-61:13
+        pivot: 62:0-62:12
+    - section:
+        native: 62:1-62:12
+        pivot: 63:0-63:11
+    - section:
+        native: 63:1-63:11
+        pivot: 64:0-64:10
+    - section:
+        native: 64:1-64:14
+        pivot: 65:0-65:13
+    - section:
+        native: 65:0-65:20
+        pivot: 66:0-66:20
+    - section:
+        native: 66:1-66:8
+        pivot: 67:0-67:7
+    - section:
+        native: 67:1-67:36
+        pivot: 68:0-68:35
+    - section:
+        native: 68:1-68:37
+        pivot: 69:0-69:36
+    - section:
+        native: 69:1-69:6
+        pivot: 70:0-70:5
+    - section:
+        native: 70:0-70:24
+        pivot: 71:0-71:24
+    - section:
+        native: 71:0-71:20
+        pivot: 72:0-72:20
+    - section:
+        native: 72:0-72:28
+        pivot: 73:0-73:28
+    - section:
+        native: 73:0-73:23
+        pivot: 74:0-74:23
+    - section:
+        native: 74:1-74:11
+        pivot: 75:0-75:10
+    - section:
+        native: 75:1-75:13
+        pivot: 76:0-76:12
+    - section:
+        native: 76:1-76:21
+        pivot: 77:0-77:20
+    - section:
+        native: 77:0-77:72
+        pivot: 78:0-78:72
+    - section:
+        native: 78:0-78:13
+        pivot: 79:0-79:13
+    - section:
+        native: 79:1-79:20
+        pivot: 80:0-80:19
+    - section:
+        native: 80:1-80:17
+        pivot: 81:0-81:16
+    - section:
+        native: 81:0-81:8
+        pivot: 82:0-82:8
+    - section:
+        native: 82:1-82:19
+        pivot: 83:0-83:18
+    - section:
+        native: 83:1-83:13
+        pivot: 84:0-84:12
+    - section:
+        native: 84:1-84:14
+        pivot: 85:0-85:13
+    - section:
+        native: 85:0-85:17
+        pivot: 86:0-86:17
+    - section:
+        native: 86:1
+        pivot: 87:0
+    - section:
+        native_to_pivot:
+          from: 86:2
+          to: 87:1
+        pivot_to_native:
+          from: 87:1-87:2
+          to: 86:2
+    - section:
+        native: 86:3-86:7
+        pivot: 87:3-87:7
+    - section:
+        native: 87:1-87:19
+        pivot: 88:0-88:18
+    - section:
+        native: 88:1-88:53
+        pivot: 89:0-89:52
+    - section:
+        native: 89:1-89:5
+        pivot: 90:0-90:4
+    - section:
+        native_to_pivot:
+          from: 89:6
+          to: 90:5
+        pivot_to_native:
+          from: 90:5-90:6
+          to: 89:6
+    - section:
+        native: 89:7-89:17
+        pivot: 90:7-90:17
+    - section:
+        native: 90:0-90:16
+        pivot: 91:0-91:16
+    - section:
+        native: 91:1-91:16
+        pivot: 92:0-92:15
+    - section:
+        native: 92:0-92:5
+        pivot: 93:0-93:5
+    - section:
+        native: 93:0-93:23
+        pivot: 94:0-94:23
+    - section:
+        native: 94:0-94:11
+        pivot: 95:0-95:11
+    - section:
+        native: 95:0-95:13
+        pivot: 96:0-96:13
+    - section:
+        native: 96:0-96:12
+        pivot: 97:0-97:12
+    - section:
+        native: 97:0-97:9
+        pivot: 98:0-98:9
+    - section:
+        native: 98:0-98:9
+        pivot: 99:0-99:9
+    - section:
+        native: 99:0-99:5
+        pivot: 100:0-100:5
+    - section:
+        native: 100:0-100:8
+        pivot: 101:0-101:8
+    - section:
+        native: 101:1-101:29
+        pivot: 102:0-102:28
+    - section:
+        native: 102:0-102:22
+        pivot: 103:0-103:22
+    - section:
+        native: 103:0-103:35
+        pivot: 104:0-104:35
+    - section:
+        native: 104:0-104:45
+        pivot: 105:0-105:45
+    - section:
+        native: 105:0-105:48
+        pivot: 106:0-106:48
+    - section:
+        native: 106:0-106:43
+        pivot: 107:0-107:43
+    - section:
+        native: 107:1-107:14
+        pivot: 108:0-108:13
+    - section:
+        native: 108:0-108:31
+        pivot: 109:0-109:31
+    - section:
+        native: 109:0-109:7
+        pivot: 110:0-110:7
+    - section:
+        native: 110:0-110:10
+        pivot: 111:0-111:10
+    - section:
+        native: 111:0-111:10
+        pivot: 112:0-112:10
+    - section:
+        native: 112:0-112:9
+        pivot: 113:0-113:9
+    - section:
+        native: 113:0-113:8
+        pivot: 114:0-114:8
+    - section:
+        native: 113:9-113:26
+        pivot: 115:1-115:18
+    - section:
+        native: 114:0-114:9
+        pivot: 116:0-116:9
+    - section:
+        native: 115:1-115:10
+        pivot: 116:10-116:19
+    - section:
+        native: 116:0-116:2
+        pivot: 117:0-117:2
+    - section:
+        native: 117:0-117:29
+        pivot: 118:0-118:29
+    - section:
+        native: 118:0-118:176
+        pivot: 119:0-119:176
+    - section:
+        native: 119:0-119:7
+        pivot: 120:0-120:7
+    - section:
+        native: 120:0-120:8
+        pivot: 121:0-121:8
+    - section:
+        native: 121:0-121:9
+        pivot: 122:0-122:9
+    - section:
+        native: 122:0-122:4
+        pivot: 123:0-123:4
+    - section:
+        native: 123:0-123:8
+        pivot: 124:0-124:8
+    - section:
+        native: 124:0-124:5
+        pivot: 125:0-125:5
+    - section:
+        native: 125:0-125:6
+        pivot: 126:0-126:6
+    - section:
+        native: 126:0-126:5
+        pivot: 127:0-127:5
+    - section:
+        native: 127:0-127:6
+        pivot: 128:0-128:6
+    - section:
+        native: 128:0-128:8
+        pivot: 129:0-129:8
+    - section:
+        native: 129:0-129:8
+        pivot: 130:0-130:8
+    - section:
+        native: 130:0-130:3
+        pivot: 131:0-131:3
+    - section:
+        native: 131:0-131:18
+        pivot: 132:0-132:18
+    - section:
+        native: 132:0-132:3
+        pivot: 133:0-133:3
+    - section:
+        native: 133:0-133:3
+        pivot: 134:0-134:3
+    - section:
+        native: 134:0-134:21
+        pivot: 135:0-135:21
+    - section:
+        native: 135:0-135:26
+        pivot: 136:0-136:26
+    - section:
+        native: 136:0-136:9
+        pivot: 137:0-137:9
+    - section:
+        native: 137:0-137:8
+        pivot: 138:0-138:8
+    - section:
+        native: 138:0-138:24
+        pivot: 139:0-139:24
+    - section:
+        native: 139:1-139:14
+        pivot: 140:0-140:13
+    - section:
+        native: 140:0-140:10
+        pivot: 141:0-141:10
+    - section:
+        native: 141:0-141:7
+        pivot: 142:0-142:7
+    - section:
+        native: 142:0-142:12
+        pivot: 143:0-143:12
+    - section:
+        native: 143:0-143:15
+        pivot: 144:0-144:15
+    - section:
+        native: 144:0-144:21
+        pivot: 145:0-145:21
+    - section:
+        native: 145:0-145:10
+        pivot: 146:0-146:10
+    - section:
+        native: 146:0-146:11
+        pivot: 147:0-147:11
+    - section:
+        native: 147:1-147:9
+        pivot: 147:12-147:20
+  Eccl:
+    - section:
+        native: 4:17
+        pivot: 5:1
+        note: KJV+ 5:1 is RST+ 4:17
+    - section:
+        native: 5:1-5:19
+        pivot: 5:2-5:20
+  Song:
+    - section:
+        native: 1:1-1:16
+        pivot: 1:2-1:17
+    - section:
+        native_to_pivot:
+          from: 1:1
+          to: 1:2
+        pivot_to_native:
+          from: 1:1
+          to: 1:1
+        note: RST has no verse for the KJV+ 1:1 heading.
+    - section:
+        native: 7:1
+        pivot: 6:13
+    - section:
+        native: 7:2-7:14
+        pivot: 7:1-7:13
+  Isa:
+    - section:
+        native_to_pivot:
+          from: 3:19
+          to: 3:19-3:20
+        pivot_to_native:
+          from: 3:19-3:20
+          to: 3:19
+        note: RST+ merges KJV+ 3:19-20
+    - section:
+        native: 3:20-3:25
+        pivot: 3:21-3:26
+  Dan:
+    - section:
+        native: 3:31-3:33
+        pivot: 4:1-4:3
+    - section:
+        native: 4:1-4:34
+        pivot: 4:4-4:37
+  Hos:
+    - section:
+        native: 14:1
+        pivot: 13:16
+        note: KJV+ 13:16 is RST+ 14:1
+    - section:
+        native: 14:2-14:10
+        pivot: 14:1-14:9
+  Jona:
+    - section:
+        native: 2:1
+        pivot: 1:17
+        note: KJV+ 1:17 is RST+ 2:1
+    - section:
+        native: 2:2-2:11
+        pivot: 2:1-2:10
+  Acts:
+    - section:
+        native_to_pivot:
+          from: 19:40
+          to: 19:40-19:41
+        pivot_to_native:
+          from: 19:40-19:41
+          to: 19:40
+        note: RST+ merges KJV+ 19:40-41
+  Rom:
+    - section:
+        native: 14:24-14:26
+        pivot: 16:25-16:27
+        note: RST+ places the Rom 16 doxology at 14:24-26
+  2Cor:
+    - section:
+        native_to_pivot:
+          from: 11:32
+          to: 11:32-11:33
+        pivot_to_native:
+          from: 11:32-11:33
+          to: 11:32
+        note: RST+ merges KJV+ 11:32-33
+    - section:
+        native_to_pivot:
+          from: 13:12
+          to: 13:12-13:13
+        pivot_to_native:
+          from: 13:12-13:13
+          to: 13:12
+        note: RST+ merges KJV+ 13:12-13
+    - section:
+        native: 13:13
+        pivot: 13:14
+  Phlm:
+    - section:
+        native_to_pivot:
+          from: 1:23
+          to: 1:23-1:24
+        pivot_to_native:
+          from: 1:23-1:24
+          to: 1:23
+        note: RST+ merges KJV+ 1:23-24
+    - section:
+        native: 1:24
+        pivot: 1:25
+  3Jn:
+    - section:
+        native_to_pivot:
+          from: 1:14-1:15
+          to: 1:14
+        pivot_to_native:
+          from: 1:14
+          to: 1:14-1:15
+        note: RST+ splits KJV+ 1:14

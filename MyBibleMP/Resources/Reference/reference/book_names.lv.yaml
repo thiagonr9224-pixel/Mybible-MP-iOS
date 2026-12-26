@@ -1,0 +1,170 @@
+# Bible book name aliases (lv) for reference recognition.
+# book_number -> list of abbreviations / names.
+# Loaded on demand from book_names.lv.yaml
+10:
+  - 1.Moz
+  - 1Moz
+  - Prad
+20:
+  - 2.Moz
+  - 2Moz
+30:
+  - 3.Moz
+  - 3Moz
+40:
+  - 4.Moz
+  - 4Moz
+50:
+  - 5.Moz
+  - 5Moz
+60:
+  - Joz
+70:
+  - Soģ
+80:
+  - Rut
+90:
+  - 1.Sam
+  - 1S
+  - 1Sam
+100:
+  - 2.Sam
+  - 2.Samuēla
+  - 2S
+  - 2Sam
+110:
+  - 1 Ķēn
+  - 1.Ķēn
+  - 1Ķ
+  - 1Ķēn
+120:
+  - 2 Ķēn
+  - 2.Ķēn
+  - 2Ķ
+  - 2Ķēn
+130:
+  - 1L
+140:
+  - 2.Laiku
+  - 2L
+150:
+  - Ezr
+160:
+  - Neh
+190:
+  - Est
+220:
+  - Īj
+230:
+  - Ps
+240:
+  - Sak
+250:
+  - Māc
+290:
+  - Jes
+300:
+  - Jer
+330:
+  - Ech
+340:
+  - Dan
+350:
+  - Hoz
+360:
+  - Jl
+370:
+  - Am
+380:
+  - Ob
+390:
+  - Jon
+400:
+  - Mih
+410:
+  - Nah
+420:
+  - Hab
+430:
+  - Cef
+440:
+  - Hag
+450:
+  - Zah
+460:
+  - Mal
+462:
+  - 1.Makabeju
+  - 1Mak
+  - 1Makab
+464:
+  - 2.Makabeju
+  - 2Mak
+  - 2Makabeju
+466:
+  - 3Mak
+467:
+  - 4Mak
+470:
+  - Mt
+480:
+  - Mk
+490:
+  - Lk
+500:
+  - Jņ
+510:
+  - Ap
+  - Ap.d
+  - Apd
+520:
+  - Rm
+530:
+  - 1.Kor
+  - 1Kor
+540:
+  - 2.Kor
+  - 2Kor
+550:
+  - Gal
+560:
+  - Ef
+570:
+  - Flp
+580:
+  - Kol
+590:
+  - 1.Tes
+  - 1Tes
+600:
+  - 2.Tes
+  - 2Tes
+610:
+  - 1Tim
+620:
+  - 2Tim
+630:
+  - Tit
+640:
+  - Flm
+650:
+  - Ebr
+660:
+  - Jk
+670:
+  - 1P
+  - 1Pēt
+680:
+  - 2.P
+  - 2P
+  - 2Pēt
+690:
+  - 1Jņ
+700:
+  - 2Jņ
+710:
+  - 3Jņ
+720:
+  - Jūd
+730:
+  - Atkl

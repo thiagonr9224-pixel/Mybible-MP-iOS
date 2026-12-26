@@ -1,0 +1,97 @@
+# Bible book name aliases (sl) for reference recognition.
+# book_number -> list of abbreviations / names.
+# Loaded on demand from book_names.sl.yaml
+10:
+  - 1. Mojzesova
+20:
+  - 2. Mojzesova
+30:
+  - 3. Mojzesova
+40:
+  - 4. Mojzesova
+50:
+  - 5. Mojzesova
+60:
+  - Jozue
+90:
+  - 1 Samuel
+  - 1. Samuel
+100:
+  - 2 Samuel
+  - 2. Samuel
+110:
+  - 1. Kraljev
+120:
+  - 2. Kraljev
+130:
+  - 1. Kroniška
+140:
+  - 2. Kroniška
+220:
+  - Job
+230:
+  - Psalm
+240:
+  - Pregovori
+290:
+  - Izaija
+300:
+  - Jeremija
+330:
+  - Ezekiel
+340:
+  - Daniel
+350:
+  - Ozej
+360:
+  - Joel
+370:
+  - Amos
+400:
+  - Mihej
+420:
+  - Habakuk
+440:
+  - Agej
+450:
+  - Zaharija
+460:
+  - Malahija
+470:
+  - Matej
+  - Mt
+480:
+  - Marko
+  - Mr
+490:
+  - Lk
+  - Luka
+500:
+  - Janez
+  - Jn
+510:
+  - Apd
+  - Apostolska dela
+530:
+  - 1 Kor
+  - 1. Korinčanom
+540:
+  - 2 Kor
+  - 2. Korinčanom
+660:
+  - Jakob
+670:
+  - 1. Peter
+680:
+  - 2. Peter
+690:
+  - 1. Janez
+  - 1Jn
+700:
+  - 2. Janez
+  - 2Jn
+710:
+  - 3. Janez
+  - 3Jn
+730:
+  - Razodetje

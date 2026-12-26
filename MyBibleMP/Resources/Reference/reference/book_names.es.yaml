@@ -1,0 +1,428 @@
+# Bible book name aliases (es) for reference recognition.
+# book_number -> list of abbreviations / names.
+# Loaded on demand from book_names.es.yaml
+10:
+  - Ge
+  - Gen
+  - Gn
+  - Gén
+  - Génesis
+20:
+  - Ex
+  - Exo
+  - Exod
+  - Exodo
+  - Exodus
+  - Éxo
+  - Éxodo
+30:
+  - Leu
+  - Leui
+  - Leuit
+  - Lev
+  - Levítico
+  - Lv
+40:
+  - Nm
+  - Num
+  - Núm
+  - Números
+  - Nũ
+50:
+  - Deu
+  - Deut
+  - Deuteronomio
+  - Dt
+60:
+  - Jos
+  - Josué
+70:
+  - Iuez
+  - Jue
+  - Jueces
+80:
+  - Rt
+  - Rut
+90:
+  - 1 S
+  - 1 Sam
+  - 1 Samuel
+  - 1 Sm
+  - 1 de Samuel
+  - 1. Sam
+  - 1S
+  - 1Sa
+  - 1Sm
+100:
+  - 2 S
+  - 2 Sam
+  - 2 Samuel
+  - 2 Sm
+  - 2 de Samuel
+  - 2. Sam
+  - 2Sa
+  - 2Sm
+110:
+  - 1 R
+  - 1 Re
+  - 1 Rey
+  - 1 Reyes
+  - 1. R
+  - 1. Re
+  - 1. Rey
+  - 1. Reyes
+  - 1Ki
+  - 1Re
+  - 1r
+120:
+  - 2 R
+  - 2 Re
+  - 2 Rey
+  - 2 Reyes
+  - 2. R
+  - 2. Re
+  - 2. Rey
+  - 2. Reyes
+  - 2Ki
+  - 2R
+  - 2Re
+  - 2r
+130:
+  - 1 Cr
+  - 1 Cró
+  - 1 Crón
+  - 1 Crónicas
+  - 1. Chr
+  - 1Ch
+  - 1Cr
+140:
+  - 2 Cr
+  - 2 Cró
+  - 2 Crón
+  - 2 Crónicas
+  - 2. Chr
+  - 2Ch
+  - 2Cr
+150:
+  - Esd
+  - Esdras
+  - Ezr
+160:
+  - Ne
+  - Neh
+  - Nehemías
+170:
+  - Tob
+  - Tobías
+180:
+  - Jdt
+  - Judit
+190:
+  - Est
+  - Ester
+192:
+  - EstG
+  - Ester Griego
+220:
+  - Iob
+  - Job
+230:
+  - Psa
+  - Psal
+  - Psalms
+  - Sal
+  - Salmista
+  - Salmo
+  - Salmos
+240:
+  - P
+  - Pr
+  - Pro
+  - Prou
+  - Prov
+  - Proverbios
+  - Prv
+250:
+  - Ec
+  - Ecl
+  - Eclesiastés
+260:
+  - Cantares
+  - Cnt
+270:
+  - Sab
+  - Sabiduría
+  - Wis
+280:
+  - Eclesiástico
+  - Eclo
+  - Sir
+290:
+  - Is
+  - Isa
+  - Isai
+  - Isaías
+300:
+  - Ier
+  - Jer
+  - Jeremías
+  - Jr
+310:
+  - Lam
+  - Lamentaciones
+  - Lm
+315:
+  - Cart
+320:
+  - B
+  - Bar
+  - Baruc
+330:
+  - Ez
+  - Eze
+  - Ezech
+  - Ezequiel
+  - Ezq
+340:
+  - Dan
+  - Daniel
+  - Dn
+341:
+  - DanG
+  - "Dn [dc]"
+350:
+  - Os
+  - Ose
+  - Oseas
+360:
+  - Jl
+  - Joe
+  - Joel
+370:
+  - Am
+  - Amó
+  - Amós
+380:
+  - Abd
+  - Abdías
+390:
+  - Jon
+  - Jonás
+400:
+  - Mi
+  - Mich
+  - Miq
+  - Miqueas
+410:
+  - Nah
+  - Nahum
+420:
+  - Ab
+  - H
+  - Hab
+  - Habacuc
+430:
+  - Sof
+  - Sofonías
+440:
+  - Ageo
+  - Hag
+450:
+  - Zac
+  - Zacarías
+  - Zach
+  - Zec
+460:
+  - Mal
+  - Malaquías
+462:
+  - 1 Ma
+  - 1 Mac
+  - 1 Macabeos
+  - 1. Mach
+  - 1Ma
+464:
+  - 2 Ma
+  - 2 Mac
+  - 2 Macabeos
+  - 2. Mach
+  - 2Ma
+468:
+  - 2 Esdras
+470:
+  - Mat
+  - Mateo
+  - Matt
+  - Matth
+  - Matthew
+  - Mt
+480:
+  - Mar
+  - Marcos
+  - Mark
+  - Mc
+  - Mr
+490:
+  - Lc
+  - Luc
+  - Lucas
+  - Luk
+500:
+  - Ioan
+  - Jho
+  - Jn
+  - Joh
+  - John
+  - Jua
+  - Juan
+510:
+  - Act
+  - Actos
+  - Hch
+  - Hech
+  - Hechos
+520:
+  - Acts
+  - Ro
+  - Rom
+  - Romanos
+  - Rõ
+530:
+  - 1 Co
+  - 1 Cor
+  - 1 Corinthians
+  - 1 Corintios
+  - 1. Cor
+  - 1Co
+  - l Cor
+540:
+  - 2 Co
+  - 2 Cor
+  - 2 Corinthians
+  - 2 Corintios
+  - 2. Co
+  - 2. Cor
+  - 2Co
+550:
+  - Ga
+  - Gal
+  - Gl
+  - Gá
+  - Gál
+  - Gálatas
+560:
+  - Ef
+  - Efe
+  - Efesios
+  - Eph
+570:
+  - Fil
+  - Filipenses
+  - Flp
+  - Phi
+580:
+  - Col
+  - Colosenses
+590:
+  - 1 Tes
+  - 1 Tesal
+  - 1 Tesalonicenses
+  - 1 Ts
+  - 1 Tésalonicenses
+  - 1Th
+  - 1Ts
+600:
+  - 2 Tes
+  - 2 Tesal
+  - 2 Tesalonicenses
+  - 2 Ts
+  - 2 Tésalonicenses
+  - 2Th
+  - 2Ts
+610:
+  - 1 Ti
+  - 1 Tim
+  - 1 Timoteo
+  - 1 Tm
+  - 1. Tim
+  - 1Ti
+  - 1Tm
+620:
+  - 2 Ti
+  - 2 Tim
+  - 2 Timoteo
+  - 2 Tm
+  - 2. Tim
+  - 2Ti
+  - 2Tm
+630:
+  - Tit
+  - Tito
+640:
+  - File
+  - Filem
+  - Filemón
+  - Flm
+650:
+  - He
+  - Heb
+  - Hebreos
+660:
+  - Jam
+  - Sant
+  - Santiago
+  - Stg
+670:
+  - 1 Ped
+  - 1 Pedro
+  - 1. Ped
+  - "1:00 PM"
+  - 1P
+  - 1Pe
+680:
+  - 2 Ped
+  - 2 Pedro
+  - 2. Ped
+  - "2:00 PM"
+  - 2P
+  - 2Pe
+690:
+  - 1 J
+  - 1 Jn
+  - 1 Joh
+  - 1 John
+  - 1 Jua
+  - 1 Juan
+  - 1. Ioã
+  - 1Jn
+  - 1Jo
+  - 1Jua
+700:
+  - 2 Jn
+  - 2 Joh
+  - 2 John
+  - 2 Jua
+  - 2 Juan
+  - 2. Ioã
+  - 2Jn
+  - 2Jo
+  - 2Jua
+710:
+  - 3 Jn
+  - 3 Joh
+  - 3 John
+  - 3 Jua
+  - 3 Juan
+  - 3. Ioã
+  - 3Jn
+  - 3Jo
+  - 3Jua
+720:
+  - Jud
+  - Judas
+730:
+  - Ap
+  - Apo
+  - Apoc
+  - Apocalipsis
+  - Rev

@@ -1,0 +1,209 @@
+# Bible book name aliases (de) for reference recognition.
+# book_number -> list of abbreviations / names.
+# Loaded on demand from book_names.de.yaml
+10:
+  - 1.Mose
+  - 1Mo
+  - Gen
+20:
+  - 2.Mose
+  - 2Mo
+  - Ex
+30:
+  - 3.Mose
+  - 3Mo
+  - Lev
+40:
+  - 4.Mose
+  - 4Mo
+  - Num
+50:
+  - 5.Mose
+  - 5Mo
+  - Dtn
+60:
+  - Jos
+70:
+  - Ri
+80:
+  - Rut
+90:
+  - 1.Sam
+  - 1Sam
+100:
+  - 2.Sam
+  - 2Sam
+110:
+  - 1.Kön
+  - 1Kön
+120:
+  - 2.Kön
+  - 2Kön
+  - 2Könige
+130:
+  - 1.Chr
+  - 1Chr
+140:
+  - 2.Chr
+  - 2Chr
+150:
+  - Esra
+160:
+  - Neh
+170:
+  - Tob
+180:
+  - Jdt
+190:
+  - Est
+192:
+  - StzuEst
+220:
+  - Hiob
+  - Ijob
+230:
+  - Ps
+240:
+  - Spr
+250:
+  - Koh
+  - Pred
+260:
+  - Hld
+270:
+  - Weish
+280:
+  - Sir
+290:
+  - Jes
+300:
+  - Jer
+310:
+  - Klgl
+315:
+  - BrJer
+320:
+  - Bar
+330:
+  - Ez
+  - Hes
+340:
+  - Dan
+341:
+  - StzuDan
+350:
+  - Hos
+360:
+  - Joel
+  - Joël
+370:
+  - Am
+380:
+  - Obd
+390:
+  - Jona
+400:
+  - Mi
+410:
+  - Nah
+420:
+  - Hab
+430:
+  - Zef
+  - Zeph
+440:
+  - Hag
+450:
+  - Sach
+460:
+  - Mal
+462:
+  - 1.Makk
+  - 1Makk
+464:
+  - 2.Makk
+  - 2Makk
+466:
+  - 3Makk
+467:
+  - 4Makk
+470:
+  - Mt
+480:
+  - Mk
+490:
+  - Lk
+500:
+  - Jn
+  - Joh
+510:
+  - Apg
+  - Apostel
+520:
+  - Röm
+530:
+  - 1.Kor
+  - 1Kor
+540:
+  - 2.Kor
+  - 2Kor
+550:
+  - Gal
+560:
+  - Eph
+570:
+  - Phil
+580:
+  - Kol
+590:
+  - 1.Thess
+  - 1Th
+  - 1Thess
+600:
+  - 2.Thess
+  - 2Th
+  - 2Thess
+610:
+  - 1.Tim
+  - 1Tim
+620:
+  - 2.Tim
+  - 2Tim
+630:
+  - Tit
+640:
+  - Phlm
+650:
+  - Heb
+  - Hebr
+660:
+  - Jak
+670:
+  - 1.Petr
+  - 1Petr
+  - 1Pt
+680:
+  - 2.Petr
+  - 2Petr
+  - 2Pt
+690:
+  - 1.Joh
+  - 1Jn
+  - 1Jo
+  - 1Joh
+700:
+  - 2.Joh
+  - 2Jn
+  - 2Jo
+  - 2Joh
+710:
+  - 3.Joh
+  - 3Jn
+  - 3Jo
+  - 3Joh
+720:
+  - Jud
+730:
+  - Offb
+790:
+  - GebMan

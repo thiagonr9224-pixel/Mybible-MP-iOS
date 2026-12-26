@@ -1,0 +1,259 @@
+# Bible book name aliases (pt) for reference recognition.
+# book_number -> list of abbreviations / names.
+# Loaded on demand from book_names.pt.yaml
+10:
+  - Gn
+  - Gên
+  - Gênesis
+20:
+  - Ex
+  - Êx
+  - Êxodo
+30:
+  - Levítico
+  - Lv
+40:
+  - Nm
+  - Núm
+  - Números
+50:
+  - Deut
+  - Deuteronômio
+  - Dt
+  - Dã
+60:
+  - Josué
+  - Js
+70:
+  - Juízes
+  - Jz
+80:
+  - Rt
+  - Rute
+90:
+  - 1 Samuel
+  - 1 Sm
+  - 1Sa
+  - 1Sm
+  - I Samuel
+  - I Sm
+100:
+  - 2 Samuel
+  - 2 Sm
+  - 2Sa
+  - 2Sm
+  - II Samuel
+  - II Sm
+110:
+  - 1 Reis
+  - 1Reis
+  - 1Rs
+  - I Reis
+  - I Rs
+  - l Reis
+120:
+  - 2 Reis
+  - 2Rs
+  - II Reis
+  - II Rs
+130:
+  - 1 Cr
+  - 1 Crônicas
+  - 1Cr
+  - I Cr
+  - I Crônicas
+140:
+  - 2 Cr
+  - 2 Crônicas
+  - 2Cr
+  - II Cr
+  - II Crônicas
+150:
+  - Ed
+  - Esdras
+160:
+  - Ne
+  - Neemias
+190:
+  - Ester
+  - Et
+220:
+  - Jó
+230:
+  - SI
+  - Sal
+  - Salmo
+  - Salmos
+  - Sl
+240:
+  - Provérbios
+  - Pv
+250:
+  - Ec
+  - Eclesiastes
+260:
+  - Cantares
+  - Ct
+290:
+  - Is
+  - Isaias
+  - Isaías
+300:
+  - Jeremias
+  - Jr
+310:
+  - Lm
+330:
+  - Ez
+  - Ezequiel
+340:
+  - Daniel
+  - Dn
+350:
+  - Os
+  - Oséias
+360:
+  - Jl
+  - Joel
+370:
+  - Am
+  - Amós
+380:
+  - Ob
+390:
+  - Jn
+  - Jonas
+400:
+  - Miquéias
+  - Mq
+410:
+  - Na
+  - Naum
+420:
+  - Hc
+430:
+  - Sf
+  - Sofonias
+440:
+  - Ag
+  - Ageu
+450:
+  - Zacarias
+  - Zc
+460:
+  - Ml
+462:
+  - 1 Macabeus
+  - I Mac
+464:
+  - 2 Macabeus
+  - II Mac
+466:
+  - III Mac
+467:
+  - IV Mac
+470:
+  - Mateus
+  - Mt
+480:
+  - Marcos
+  - Mc
+490:
+  - Lc
+  - Lucas
+500:
+  - Jo
+  - João
+510:
+  - Ac
+  - At
+  - Atos
+520:
+  - Rm
+  - Romanos
+530:
+  - 1 Co
+  - 1 Coríntios
+  - 1Co
+  - I Co
+  - l Coríntios
+540:
+  - 2 Co
+  - 2 Coríntios
+  - 2Co
+  - II Co
+550:
+  - Gl
+560:
+  - Ef
+  - Efésios
+570:
+  - Filipenses
+  - Fl
+  - Fp
+580:
+  - Cl
+  - Colossenses
+590:
+  - 1 Tessalonicenses
+  - 1 Ts
+  - 1Ts
+  - I Ts
+600:
+  - 2 Tessalonicenses
+  - 2 Ts
+  - 2Ts
+  - II Ts
+610:
+  - 1 Timóteo
+  - 1 Tm
+  - 1Tm
+  - I Tm
+620:
+  - 2 Timóteo
+  - 2 Tm
+  - 2Tm
+  - II Tm
+630:
+  - Tito
+  - Tt
+640:
+  - Fm
+650:
+  - Hb
+  - Heb
+  - Hebreus
+660:
+  - Tg
+  - Tiago
+670:
+  - 1 Pe
+  - 1 Pedro
+  - 1Pe
+  - I Pe
+  - I Pedro
+680:
+  - 2 Pe
+  - 2 Pedro
+  - 2Pe
+  - II Pe
+  - II Pedro
+690:
+  - 1 João
+  - 1Jn
+  - 1Jo
+700:
+  - 2 João
+  - 2Jn
+  - 2Jo
+710:
+  - 3 João
+  - 3Jn
+  - 3Jo
+  - Js. lII
+720:
+  - Jd
+  - Judas
+730:
+  - Ap
+  - Apocalipse

@@ -1,0 +1,159 @@
+# Bible book name aliases (sk) for reference recognition.
+# book_number -> list of abbreviations / names.
+# Loaded on demand from book_names.sk.yaml
+10:
+  - Gn
+20:
+  - Ex
+30:
+  - Lv
+40:
+  - Nu
+50:
+  - Dt
+60:
+  - Joz
+70:
+  - Sd
+80:
+  - Rt
+90:
+  - 1 S
+100:
+  - 2 S
+110:
+  - 1 Kr
+120:
+  - 2 Kr
+130:
+  - 1 Pa
+140:
+  - 2 Pa
+150:
+  - Ezd
+160:
+  - Neh
+170:
+  - Tob
+180:
+  - Jud
+190:
+  - Est
+192:
+  - Esg
+220:
+  - Jb
+230:
+  - Ž
+240:
+  - Př
+250:
+  - Kaz
+260:
+  - Pís
+270:
+  - Múd
+280:
+  - Sir
+290:
+  - Iz
+300:
+  - Jr
+310:
+  - Pl
+315:
+  - JerL
+320:
+  - Bar
+323:
+  - TrMl
+325:
+  - Zuz
+330:
+  - Ez
+340:
+  - Dn
+345:
+  - Bél
+350:
+  - Oz
+360:
+  - Jl
+370:
+  - Am
+380:
+  - Abd
+390:
+  - Jon
+400:
+  - Mi
+410:
+  - Na
+420:
+  - Ab
+430:
+  - Sf
+440:
+  - Ag
+450:
+  - Za
+460:
+  - Mal
+462:
+  - 1 Ma
+464:
+  - 2 Ma
+470:
+  - Mt
+480:
+  - Mk
+490:
+  - L
+500:
+  - J
+510:
+  - Sk
+520:
+  - Ř
+530:
+  - 1 Kor
+540:
+  - 2 Kor
+550:
+  - Ga
+560:
+  - Ef
+570:
+  - Fp
+580:
+  - Ko
+590:
+  - 1 Te
+600:
+  - 2 Te
+610:
+  - 1 Tm
+620:
+  - 2 Tm
+630:
+  - Tt
+640:
+  - Fm
+650:
+  - Žd
+660:
+  - Jk
+670:
+  - 1 Pt
+680:
+  - 2 Pt
+690:
+  - 1 J
+700:
+  - 2 J
+710:
+  - 3 J
+720:
+  - Ju
+730:
+  - Zj

@@ -1,0 +1,203 @@
+# Bible book name aliases (cs) for reference recognition.
+# book_number -> list of abbreviations / names.
+# Loaded on demand from book_names.cs.yaml
+10:
+  - Gen
+  - Gn
+20:
+  - Ex
+  - Exod
+30:
+  - Lev
+  - Lv
+40:
+  - Nu
+  - Num
+50:
+  - Deut
+  - Dt
+60:
+  - Joz
+  - Jozue
+70:
+  - Sd
+  - Soud
+80:
+  - Rt
+  - Rút
+90:
+  - 1.Sam
+  - 1S
+100:
+  - 2.Sam
+  - 2S
+110:
+  - 1.Král
+  - 1Kr
+120:
+  - 2.Král
+  - 2Kr
+130:
+  - 1.Let
+  - 1Pa
+140:
+  - 2.Let
+  - 2Pa
+150:
+  - Ezd
+160:
+  - Neh
+190:
+  - Est
+220:
+  - Jb
+  - Job
+230:
+  - Ž
+  - Žalm
+  - Žalmu
+  - Žalmy
+240:
+  - Př
+  - Přís
+250:
+  - Kaz
+260:
+  - Pís
+290:
+  - Iz
+  - Iza
+300:
+  - Jer
+  - Jeremiášova
+  - Jr
+310:
+  - Pl
+  - Pláč
+330:
+  - Ez
+  - Eze
+  - Ezechiel
+340:
+  - Dan
+  - Dn
+350:
+  - Oz
+  - Oze
+360:
+  - Jl
+  - Joel
+370:
+  - Am
+  - Amos
+380:
+  - Abd
+390:
+  - Jon
+400:
+  - Mi
+  - Mich
+410:
+  - Na
+  - Nah
+420:
+  - Ab
+  - Abk
+430:
+  - Sof
+440:
+  - Ag
+  - Ageus
+450:
+  - Za
+  - Zach
+460:
+  - Mal
+462:
+  - 1Mak
+464:
+  - 2Mak
+466:
+  - 3Mak
+467:
+  - 4Mak
+468:
+  - 3.Ezd
+470:
+  - Mat
+  - Mt
+480:
+  - Marek
+  - Mk
+490:
+  - L
+  - Luk
+500:
+  - J
+  - Jan
+510:
+  - Sk
+  - Skut
+520:
+  - Ř
+  - Řím
+530:
+  - 1.Kor
+  - 1K
+540:
+  - 2.Kor
+  - 2K
+550:
+  - Ga
+  - Gal
+560:
+  - Ef
+570:
+  - F
+  - Flp
+580:
+  - Ko
+  - Kol
+590:
+  - 1.Tes
+  - 1Te
+600:
+  - 2.Tes
+  - 2Te
+610:
+  - 1.Tim
+  - 1Tm
+620:
+  - 2.Tim
+  - 2Tm
+630:
+  - Tt
+640:
+  - Flm
+  - Fm
+650:
+  - Žd
+  - Žid
+660:
+  - Jak
+  - Jk
+670:
+  - 1.Pet
+  - 1Pt
+680:
+  - 2.Pet
+  - 2Pt
+690:
+  - 1.Jan
+  - 1J
+700:
+  - 2.Jan
+  - 2J
+710:
+  - 3.Jan
+  - 3J
+720:
+  - Ju
+730:
+  - Zj
+  - Zjev
