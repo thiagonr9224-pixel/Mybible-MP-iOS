@@ -13,6 +13,8 @@ Projeto SwiftUI para iOS, compilável remotamente pelo GitHub Actions. Esta vers
 - [x] Remover os marcadores Strong da visualização normal, sem alterar o arquivo original.
 - [x] Pesquisar palavras e expressões no módulo ativo.
 - [x] Marcar e desmarcar versículos favoritos; persistir os favoritos localmente.
+- [x] Importar e consultar comentários, dicionários e devocionais.
+- [ ] Abrir as referências bíblicas (links `B:`) dos módulos de estudo.
 - [ ] Exibir detalhes Strong ao tocar nas palavras.
 - [ ] Notas, destaques, histórico e sincronização.
 - [ ] Refinar temas, tipografia e demais recursos do MyBible Android.

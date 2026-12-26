@@ -41,7 +41,7 @@ struct LibraryView: View {
     var body: some View {
         NavigationStack {
             Group {
-                if store.modules.isEmpty {
+                if store.modules.isEmpty && store.studyModules.isEmpty {
                     ContentUnavailableView {
                         Label("Sua biblioteca está vazia", systemImage: "books.vertical")
                     } description: {
@@ -52,7 +52,7 @@ struct LibraryView: View {
                     }
                 } else {
                     List {
-                        Section("Módulos instalados") {
+                        Section("Bíblias") {
                             ForEach(store.modules) { module in
                                 Button {
                                     store.activeModuleID = module.id
@@ -86,6 +86,35 @@ struct LibraryView: View {
                                         store.removeModule(module)
                                     } label: {
                                         Label("Remover", systemImage: "trash")
+                                    }
+                                }
+                            }
+                        }
+                        ForEach(ModuleKind.allCases) { kind in
+                            let items = store.studyModules.filter { $0.kind == kind }
+                            if !items.isEmpty {
+                                Section(kind.title) {
+                                    ForEach(items) { module in
+                                        Button {
+                                            store.selectStudyModule(module)
+                                        } label: {
+                                            HStack {
+                                                Label(module.title, systemImage: kind.symbol)
+                                                    .foregroundStyle(.primary)
+                                                Spacer()
+                                                if store.activeStudyModule(kind)?.id == module.id {
+                                                    Image(systemName: "checkmark.circle.fill")
+                                                        .foregroundStyle(.tint)
+                                                }
+                                            }
+                                        }
+                                        .swipeActions {
+                                            Button(role: .destructive) {
+                                                store.removeStudyModule(module)
+                                            } label: {
+                                                Label("Remover", systemImage: "trash")
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -320,85 +349,6 @@ struct ReaderView: View {
     }
 }
 
-private enum AuxiliaryContent: String, CaseIterable, Identifiable {
-    case comments = "Comentários"
-    case dictionaries = "Dicionários"
-    case devotionals = "Devocionais"
-
-    var id: String { rawValue }
-
-    var symbol: String {
-        switch self {
-        case .comments: return "text.book.closed"
-        case .dictionaries: return "character.book.closed"
-        case .devotionals: return "text.alignleft"
-        }
-    }
-
-    var explanation: String {
-        switch self {
-        case .comments:
-            return "O suporte para importar e consultar comentários será integrado nesta etapa."
-        case .dictionaries:
-            return "O suporte para importar e consultar dicionários será integrado nesta etapa."
-        case .devotionals:
-            return "O suporte para importar e consultar devocionais será integrado nesta etapa."
-        }
-    }
-}
-
-private struct AuxiliaryPanelView: View {
-    @EnvironmentObject private var reference: BibleReferenceStore
-    @State private var selection: AuxiliaryContent = .comments
-    @State private var isExpanded = true
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text("Painel de estudo")
-                    .font(.headline)
-                Spacer()
-                Button {
-                    withAnimation(.snappy) {
-                        isExpanded.toggle()
-                    }
-                } label: {
-                    Image(systemName: isExpanded ? "chevron.down" : "chevron.up")
-                        .font(.subheadline.weight(.semibold))
-                }
-                .accessibilityLabel(isExpanded ? "Recolher painel" : "Expandir painel")
-            }
-
-            if isExpanded {
-                Picker("Conteúdo auxiliar", selection: $selection) {
-                    ForEach(AuxiliaryContent.allCases) { item in
-                        Text(item.rawValue).tag(item)
-                    }
-                }
-                .pickerStyle(.segmented)
-
-                HStack(alignment: .top, spacing: 10) {
-                    Image(systemName: selection.symbol)
-                        .font(.title3)
-                        .foregroundStyle(.secondary)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(reference.referenceText)
-                            .font(.subheadline.weight(.semibold))
-                        Text(selection.explanation)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer(minLength: 0)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-        }
-        .padding(.horizontal)
-        .padding(.vertical, 10)
-        .background(.bar)
-    }
-}
-
 struct SearchView: View {
     @EnvironmentObject private var store: BibleLibraryStore
     @State private var query = ""
@@ -518,7 +468,7 @@ struct SettingsView: View {
             List {
                 Section("Aplicativo") {
                     LabeledContent("Projeto", value: "MyBible MP iOS")
-                    LabeledContent("Versão", value: "0.2.0 — importação e leitura")
+                    LabeledContent("Versão", value: "0.3.0 — módulos de estudo")
                 }
                 Section("Recursos") {
                     Label("Importação de módulos SQLite", systemImage: "checkmark.circle.fill")

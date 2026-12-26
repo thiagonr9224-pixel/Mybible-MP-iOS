@@ -50,7 +50,7 @@ enum BibleDatabaseError: LocalizedError {
 
 private let sqliteTransient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
 
-private final class SQLiteConnection {
+final class SQLiteConnection {
     let handle: OpaquePointer
 
     init(url: URL) throws {
@@ -78,6 +78,10 @@ private final class SQLiteConnection {
         while sqlite3_step(statement) == SQLITE_ROW { row(statement) }
     }
 
+    static func text(_ statement: OpaquePointer, _ index: Int32) -> String {
+        sqlite3_column_text(statement, index).map { String(cString: $0) } ?? ""
+    }
+
     func scalarInt(sql: String) throws -> Int {
         var result = 0
         try rows(sql: sql) { result = Int(sqlite3_column_int($0, 0)) }
@@ -86,28 +90,38 @@ private final class SQLiteConnection {
 }
 
 enum BibleDatabase {
-    static func inspect(_ url: URL) throws -> BibleModule {
+    /// Identifica o tipo do módulo pelas tabelas que ele contém.
+    static func inspect(_ url: URL) throws -> InspectedModule {
         let db = try SQLiteConnection(url: url)
-        var values: [String: String] = [:]
-        try db.rows(sql: "SELECT name, value FROM info") { statement in
-            let key = String(cString: sqlite3_column_text(statement, 0))
-            let value = sqlite3_column_text(statement, 1).map { String(cString: $0) } ?? ""
-            values[key] = value
+        var tables: Set<String> = []
+        try db.rows(sql: "SELECT name FROM sqlite_master WHERE type IN ('table', 'view')") {
+            tables.insert(SQLiteConnection.text($0, 0).lowercased())
         }
-        guard values["description"] != nil,
-              (try? db.scalarInt(sql: "SELECT COUNT(*) FROM verses")) != nil,
-              (try? db.scalarInt(sql: "SELECT COUNT(*) FROM books")) != nil else {
+        guard tables.contains("info") else { throw BibleDatabaseError.invalidModule }
+
+        var values: [String: String] = [:]
+        try db.rows(sql: "SELECT name, value FROM info") {
+            values[SQLiteConnection.text($0, 0)] = SQLiteConnection.text($0, 1)
+        }
+        let title = values["description"] ?? url.deletingPathExtension().lastPathComponent
+        let language = values["language"] ?? "—"
+
+        if tables.contains("verses") && tables.contains("books") {
+            return .bible(BibleModule(
+                id: url.lastPathComponent,
+                fileURL: url,
+                title: title,
+                language: language,
+                hasStrongNumbers: (values["strong_numbers"] ?? "false").lowercased() == "true",
+                bookCount: try db.scalarInt(sql: "SELECT COUNT(*) FROM books"),
+                verseCount: try db.scalarInt(sql: "SELECT COUNT(*) FROM verses")
+            ))
+        }
+        guard let kind = ModuleKind.allCases.first(where: { tables.contains($0.table) }) else {
             throw BibleDatabaseError.invalidModule
         }
-        return BibleModule(
-            id: url.lastPathComponent,
-            fileURL: url,
-            title: values["description"] ?? url.deletingPathExtension().lastPathComponent,
-            language: values["language"] ?? "—",
-            hasStrongNumbers: (values["strong_numbers"] ?? "false").lowercased() == "true",
-            bookCount: try db.scalarInt(sql: "SELECT COUNT(*) FROM books"),
-            verseCount: try db.scalarInt(sql: "SELECT COUNT(*) FROM verses")
-        )
+        return .study(StudyModule(id: url.lastPathComponent, fileURL: url,
+                                  kind: kind, title: title, language: language))
     }
 
     static func books(in module: BibleModule) throws -> [BibleBook] {

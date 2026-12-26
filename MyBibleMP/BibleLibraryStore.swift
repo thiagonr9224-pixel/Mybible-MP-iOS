@@ -14,6 +14,8 @@ struct SavedBibleVerse: Identifiable, Codable {
 
 final class BibleLibraryStore: ObservableObject {
     @Published private(set) var modules: [BibleModule] = []
+    @Published private(set) var studyModules: [StudyModule] = []
+    @Published private(set) var studySelection: [ModuleKind: String] = [:]
     @Published var activeModuleID: String? {
         didSet { UserDefaults.standard.set(activeModuleID, forKey: "activeBibleModuleID") }
     }
@@ -29,7 +31,24 @@ final class BibleLibraryStore: ObservableObject {
            let decoded = try? JSONDecoder().decode([SavedBibleVerse].self, from: data) {
             favorites = decoded
         }
+        for kind in ModuleKind.allCases {
+            studySelection[kind] = UserDefaults.standard.string(forKey: selectionKey(kind))
+        }
         reloadModules()
+    }
+
+    func activeStudyModule(_ kind: ModuleKind) -> StudyModule? {
+        let ofKind = studyModules.filter { $0.kind == kind }
+        return ofKind.first { $0.id == studySelection[kind] } ?? ofKind.first
+    }
+
+    func selectStudyModule(_ module: StudyModule) {
+        studySelection[module.kind] = module.id
+        UserDefaults.standard.set(module.id, forKey: selectionKey(module.kind))
+    }
+
+    private func selectionKey(_ kind: ModuleKind) -> String {
+        "activeStudyModuleID.\(kind.rawValue)"
     }
 
     var activeModule: BibleModule? {
@@ -39,9 +58,17 @@ final class BibleLibraryStore: ObservableObject {
     func reloadModules() {
         let folder = modulesFolder
         let urls = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
-        modules = urls.filter { ["sqlite3", "sqlite", "db"].contains($0.pathExtension.lowercased()) }
-            .compactMap { try? BibleDatabase.inspect($0) }
-            .sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
+        var bibles: [BibleModule] = []
+        var others: [StudyModule] = []
+        for url in urls where ["sqlite3", "sqlite", "db"].contains(url.pathExtension.lowercased()) {
+            switch try? BibleDatabase.inspect(url) {
+            case .bible(let module)?: bibles.append(module)
+            case .study(let module)?: others.append(module)
+            case nil: break
+            }
+        }
+        modules = bibles.sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
+        studyModules = others.sorted { $0.title.localizedCaseInsensitiveCompare($1.title) == .orderedAscending }
         if let activeModuleID, modules.contains(where: { $0.id == activeModuleID }) { return }
         self.activeModuleID = modules.first?.id
     }
@@ -50,18 +77,25 @@ final class BibleLibraryStore: ObservableObject {
         let didAccess = sourceURL.startAccessingSecurityScopedResource()
         defer { if didAccess { sourceURL.stopAccessingSecurityScopedResource() } }
         do {
-            _ = try BibleDatabase.inspect(sourceURL)
-            let destination = modulesFolder.appendingPathComponent(sourceURL.lastPathComponent)
+            let inspected = try BibleDatabase.inspect(sourceURL)
+            var destination = modulesFolder.appendingPathComponent(sourceURL.lastPathComponent)
             if FileManager.default.fileExists(atPath: destination.path) {
                 let base = sourceURL.deletingPathExtension().lastPathComponent
                 let ext = sourceURL.pathExtension
-                let unique = "\(base)-\(UUID().uuidString.prefix(8)).\(ext)"
-                try FileManager.default.copyItem(at: sourceURL, to: modulesFolder.appendingPathComponent(unique))
-            } else {
-                try FileManager.default.copyItem(at: sourceURL, to: destination)
+                destination = modulesFolder.appendingPathComponent("\(base)-\(UUID().uuidString.prefix(8)).\(ext)")
             }
+            try FileManager.default.copyItem(at: sourceURL, to: destination)
             reloadModules()
-            if let latest = modules.first { activeModuleID = latest.id }
+            // Seleciona o módulo que acabou de ser importado.
+            let importedID = destination.lastPathComponent
+            switch inspected {
+            case .bible:
+                activeModuleID = importedID
+            case .study(let module):
+                if let imported = studyModules.first(where: { $0.id == importedID && $0.kind == module.kind }) {
+                    selectStudyModule(imported)
+                }
+            }
             statusMessage = "Módulo importado com sucesso."
             errorMessage = nil
         } catch {
@@ -73,6 +107,14 @@ final class BibleLibraryStore: ObservableObject {
         do {
             try FileManager.default.removeItem(at: module.fileURL)
             if activeModuleID == module.id { activeModuleID = nil }
+            reloadModules()
+            statusMessage = "Módulo removido da biblioteca."
+        } catch { errorMessage = error.localizedDescription }
+    }
+
+    func removeStudyModule(_ module: StudyModule) {
+        do {
+            try FileManager.default.removeItem(at: module.fileURL)
             reloadModules()
             statusMessage = "Módulo removido da biblioteca."
         } catch { errorMessage = error.localizedDescription }
