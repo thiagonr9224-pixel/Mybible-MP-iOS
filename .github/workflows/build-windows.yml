@@ -1,0 +1,28 @@
+name: Build Windows EXE
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ 'windows/**', 'MyBibleMP/Resources/Themes/**', '.github/workflows/build-windows.yml' ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install pyinstaller
+      - name: Build
+        run: >
+          pyinstaller --noconfirm --onefile --noconsole --name SpiritsSword
+          --icon "${{ github.workspace }}/windows/icon.ico" --distpath dist --specpath build
+          --add-data "${{ github.workspace }}/windows/ui.html;."
+          --add-data "${{ github.workspace }}/MyBibleMP/Resources/Themes;themes"
+          windows/spirits_sword.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SpiritsSword-Windows
+          path: dist/SpiritsSword.exe
+          if-no-files-found: error
