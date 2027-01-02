@@ -1,9 +1,12 @@
 import SwiftUI
 import WebKit
 
-/// Exibe o HTML de um módulo. Âncoras internas funcionam; links externos são bloqueados.
+/// Exibe o HTML de um módulo. Âncoras internas funcionam; links `B:` (referência
+/// bíblica) e `S:` (Strong) chamam os callbacks; links externos são bloqueados.
 struct ModuleHTMLView: UIViewRepresentable {
     let html: String
+    var onBibleLink: ((BibleLinkTarget) -> Void)?
+    var onStrongLink: ((StrongCode) -> Void)?
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -16,6 +19,8 @@ struct ModuleHTMLView: UIViewRepresentable {
     }
 
     func updateUIView(_ view: WKWebView, context: Context) {
+        context.coordinator.onBibleLink = onBibleLink
+        context.coordinator.onStrongLink = onStrongLink
         guard context.coordinator.loaded != html else { return }
         context.coordinator.loaded = html
         view.loadHTMLString(html, baseURL: nil)
@@ -23,12 +28,31 @@ struct ModuleHTMLView: UIViewRepresentable {
 
     final class Coordinator: NSObject, WKNavigationDelegate {
         var loaded: String?
+        var onBibleLink: ((BibleLinkTarget) -> Void)?
+        var onStrongLink: ((StrongCode) -> Void)?
 
         func webView(_ webView: WKWebView,
                      decidePolicyFor navigationAction: WKNavigationAction,
                      decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-            // "about:" = o próprio HTML carregado. Links B: e S: serão tratados futuramente.
-            decisionHandler(navigationAction.request.url?.scheme == "about" ? .allow : .cancel)
+            guard let url = navigationAction.request.url else {
+                decisionHandler(.cancel)
+                return
+            }
+            // "about:" = o próprio HTML; "#âncora" = navegação interna da página.
+            if url.scheme == "about" || url.absoluteString.hasPrefix("#") {
+                decisionHandler(.allow)
+                return
+            }
+            let raw = url.absoluteString
+            if let target = BibleLinkTarget.parse(raw) {
+                decisionHandler(.cancel)
+                onBibleLink?(target)
+            } else if let code = StrongCode.parse(link: raw) {
+                decisionHandler(.cancel)
+                onStrongLink?(code)
+            } else {
+                decisionHandler(.cancel)
+            }
         }
     }
 }
@@ -37,10 +61,22 @@ struct CommentaryDetailView: View {
     let module: StudyModule
     let entry: CommentaryEntry
     @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var reference: BibleReferenceStore
+    @EnvironmentObject private var themes: ThemeStore
+    @State private var strongCode: StrongCode?
 
     var body: some View {
         NavigationStack {
-            ModuleHTMLView(html: StudyDatabase.page(module: module, body: entry.html))
+            ModuleHTMLView(
+                html: StudyDatabase.page(module: module, body: entry.html,
+                                         fontSize: themes.studyFontSize, sepia: themes.isSepia),
+                onBibleLink: { target in
+                    dismiss()
+                    reference.open(target)
+                },
+                onStrongLink: { strongCode = $0 }
+            )
+            .sheet(item: $strongCode) { StrongDetailView(code: $0) }
                 .navigationTitle(entry.label)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -95,16 +131,29 @@ struct DictionaryView: View {
 private struct DefinitionView: View {
     let module: StudyModule
     let topic: DictionaryTopic
+    @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var reference: BibleReferenceStore
+    @EnvironmentObject private var themes: ThemeStore
     @State private var html = ""
+    @State private var strongCode: StrongCode?
 
     var body: some View {
-        ModuleHTMLView(html: html)
+        ModuleHTMLView(
+            html: html,
+            onBibleLink: { target in
+                dismiss()
+                reference.open(target)
+            },
+            onStrongLink: { strongCode = $0 }
+        )
+        .sheet(item: $strongCode) { StrongDetailView(code: $0) }
             .navigationTitle(topic.topic)
             .navigationBarTitleDisplayMode(.inline)
             .onAppear {
                 do {
                     let body = try StudyDatabase.definition(module: module, topicID: topic.id)
-                    html = StudyDatabase.page(module: module, body: body)
+                    html = StudyDatabase.page(module: module, body: body,
+                                              fontSize: themes.studyFontSize, sepia: themes.isSepia)
                 } catch { html = error.localizedDescription }
             }
     }
@@ -113,13 +162,24 @@ private struct DefinitionView: View {
 struct DevotionalView: View {
     let module: StudyModule
     @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var reference: BibleReferenceStore
+    @EnvironmentObject private var themes: ThemeStore
+    @State private var strongCode: StrongCode?
     @State private var day = 1
     @State private var lastDay = 1
     @State private var html = ""
 
     var body: some View {
         NavigationStack {
-            ModuleHTMLView(html: html)
+            ModuleHTMLView(
+                html: html,
+                onBibleLink: { target in
+                    dismiss()
+                    reference.open(target)
+                },
+                onStrongLink: { strongCode = $0 }
+            )
+            .sheet(item: $strongCode) { StrongDetailView(code: $0) }
                 .navigationTitle("Dia \(day)")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -145,7 +205,9 @@ struct DevotionalView: View {
         day = newDay
         do {
             let body = try StudyDatabase.devotion(module: module, day: newDay)
-            html = StudyDatabase.page(module: module, body: body.isEmpty ? "Sem texto para este dia." : body)
+            html = StudyDatabase.page(module: module,
+                                      body: body.isEmpty ? "Sem texto para este dia." : body,
+                                      fontSize: themes.studyFontSize, sepia: themes.isSepia)
         } catch { html = error.localizedDescription }
     }
 }

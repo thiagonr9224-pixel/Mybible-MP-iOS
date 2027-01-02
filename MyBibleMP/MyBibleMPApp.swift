@@ -6,6 +6,7 @@ struct MyBibleMPApp: App {
 
     @StateObject private var themes = ThemeStore()
     @StateObject private var telegram = TelegramSync()
+    @StateObject private var userData = UserDataStore()
 
     var body: some Scene {
         WindowGroup {
@@ -13,6 +14,7 @@ struct MyBibleMPApp: App {
                 .environmentObject(library)
                 .environmentObject(themes)
                 .environmentObject(telegram)
+                .environmentObject(userData)
                 .preferredColorScheme(themes.preferredScheme)
         }
     }

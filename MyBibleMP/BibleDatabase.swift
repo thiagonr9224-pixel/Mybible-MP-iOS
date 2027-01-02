@@ -188,7 +188,7 @@ enum BibleDatabase {
 
 enum BibleTextFormatter {
     static func plainText(_ raw: String) -> String {
-        var value = raw.replacingOccurrences(of: "<S>\\d+</S>", with: "", options: .regularExpression)
+        var value = raw.replacingOccurrences(of: "<S>[GHgh]?\\d+</S>", with: "", options: .regularExpression)
         value = value.replacingOccurrences(of: "<f>.*?</f>", with: "", options: .regularExpression)
         value = value.replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
         return value

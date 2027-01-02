@@ -7,19 +7,29 @@ import UniformTypeIdentifiers
 struct MainTabView: View {
     @EnvironmentObject private var store: BibleLibraryStore
     @StateObject private var reference = BibleReferenceStore()
+    @State private var selectedTab = 1
 
     var body: some View {
-        TabView {
+        TabView(selection: $selectedTab) {
             LibraryView()
                 .tabItem { Label("Bíblias", systemImage: "books.vertical") }
+                .tag(0)
             ReaderView()
                 .tabItem { Label("Leitura", systemImage: "book") }
+                .tag(1)
             SearchView()
                 .tabItem { Label("Pesquisa", systemImage: "magnifyingglass") }
+                .tag(2)
             SavedItemsView()
                 .tabItem { Label("Salvos", systemImage: "bookmark") }
+                .tag(3)
             SettingsView()
                 .tabItem { Label("Ajustes", systemImage: "gearshape") }
+                .tag(4)
+        }
+        .onChange(of: reference.navigationCount) { _, _ in
+            // Link B:, busca, nota, destaque ou histórico: abre na Leitura.
+            selectedTab = 1
         }
         .tint(.primary)
         .environmentObject(reference)
@@ -174,6 +184,7 @@ struct ReaderView: View {
     @EnvironmentObject private var store: BibleLibraryStore
     @EnvironmentObject private var reference: BibleReferenceStore
     @EnvironmentObject private var themes: ThemeStore
+    @EnvironmentObject private var userData: UserDataStore
     @Environment(\.colorScheme) private var colorScheme
     @State private var books: [BibleBook] = []
     @State private var selectedBookNumber: Int?
@@ -181,6 +192,9 @@ struct ReaderView: View {
     @State private var verses: [BibleVerse] = []
     @State private var chapterCount = 1
     @State private var loadError: String?
+    @State private var strongCode: StrongCode?
+    @State private var noteVerse: BibleVerse?
+    @State private var scrollTarget: Int?
 
     private var selectedBook: BibleBook? {
         books.first { $0.bookNumber == selectedBookNumber }
@@ -206,56 +220,58 @@ struct ReaderView: View {
                                 description: Text("Selecione outro livro ou capítulo.")
                             )
                         } else {
-                            ScrollView {
-                                VStack(alignment: .leading,
-                                       spacing: themes.current?.bibleTextAppearance.verseSpacing.map { 8 + $0 } ?? 15) {
-                                    ForEach(verses) { verse in
-                                        HStack(alignment: .firstTextBaseline, spacing: 8) {
-                                            Text("\(verse.verse)")
-                                                .font(numberFont)
-                                                .foregroundStyle(numberColor)
-                                                .frame(minWidth: 22, alignment: .trailing)
-
-                                            Text(themes.verseText(verse.text, scheme: colorScheme))
-                                                .font(themes.font(themes.current?.bibleTextAppearance.verseTextStyle,
-                                                                  fallbackSize: 15))
-                                                .textSelection(.enabled)
-
-                                            Spacer(minLength: 0)
-
-                                            Button {
-                                                store.toggleFavorite(
-                                                    verse,
-                                                    module: module,
-                                                    bookName: selectedBook?.shortName ?? ""
-                                                )
-                                            } label: {
-                                                Image(systemName: store.isFavorite(verse, module: module) ? "bookmark.fill" : "bookmark")
-                                                    .font(.caption)
-                                                    .foregroundStyle(.tint)
-                                            }
-                                            .buttonStyle(.plain)
-                                        }
-                                        .contentShape(Rectangle())
-                                        .onTapGesture {
-                                            reference.selectVerse(verse.verse)
+                            ScrollViewReader { proxy in
+                                ScrollView {
+                                    VStack(alignment: .leading, spacing: themes.verseSpacing) {
+                                        ForEach(verses) { verse in
+                                            verseRow(verse, module: module)
+                                                .id(verse.verse)
                                         }
                                     }
+                                    .padding(.horizontal, themes.horizontalMargin)
+                                    .padding(.vertical)
                                 }
-                                .padding()
+                                .background(themes.background(colorScheme))
+                                .onChange(of: scrollTarget) { _, target in
+                                    guard let target else { return }
+                                    withAnimation {
+                                        proxy.scrollTo(target, anchor: .center)
+                                    }
+                                    scrollTarget = nil
+                                }
                             }
-                            .background(themes.background(colorScheme))
                         }
 
                         Divider()
                         AuxiliaryPanelView()
                     }
-                    .onAppear { loadBooks(for: module) }
+                    .onAppear {
+                        if books.isEmpty { loadBooks(for: module) }
+                        handlePendingNavigation(module)
+                    }
                     .onChange(of: store.activeModuleID) { _, _ in
                         if let module = store.activeModule {
                             loadBooks(for: module)
+                            handlePendingNavigation(module)
                         }
                     }
+                    .onChange(of: reference.navigationCount) { _, _ in
+                        handlePendingNavigation(module)
+                    }
+                    .sheet(item: $strongCode) { StrongDetailView(code: $0) }
+                    .sheet(item: $noteVerse) { verse in
+                        NoteEditorView(module: module, bookName: selectedBook?.shortName ?? "",
+                                       verse: verse)
+                    }
+                    .environment(\.openURL, OpenURLAction { url in
+                        // Palavra com Strong tocada no texto do versículo.
+                        if let code = StrongCode.parse(link: url.absoluteString,
+                                                       bookNumber: selectedBookNumber) {
+                            strongCode = code
+                            return .handled
+                        }
+                        return .discarded
+                    })
                     .navigationTitle(selectedBook.map { "\($0.shortName) \(chapter)" } ?? "Leitura")
                     .navigationBarTitleDisplayMode(.inline)
                 } else {
@@ -265,6 +281,99 @@ struct ReaderView: View {
                         description: Text("Importe um módulo na aba Biblioteca.")
                     )
                 }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func verseRow(_ verse: BibleVerse, module: BibleModule) -> some View {
+        let key = VerseKey(moduleID: module.id, bookNumber: verse.bookNumber,
+                           chapter: verse.chapter, verse: verse.verse)
+        let highlight = userData.highlight(for: key)
+        let hasNote = userData.note(for: key) != nil
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text("\(verse.verse)")
+                .font(numberFont)
+                .foregroundStyle(numberColor)
+                .frame(minWidth: 22, alignment: .trailing)
+
+            Text(themes.verseText(verse.text, scheme: colorScheme))
+                .lineSpacing(themes.lineSpacing)
+                .textSelection(.enabled)
+
+            Spacer(minLength: 0)
+
+            if hasNote {
+                Button { noteVerse = verse } label: {
+                    Image(systemName: "note.text")
+                        .font(.caption)
+                        .foregroundStyle(.tint)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Ver nota do versículo \(verse.verse)")
+            }
+
+            Button {
+                store.toggleFavorite(verse, module: module,
+                                     bookName: selectedBook?.shortName ?? "")
+            } label: {
+                Image(systemName: store.isFavorite(verse, module: module) ? "bookmark.fill" : "bookmark")
+                    .font(.caption)
+                    .foregroundStyle(.tint)
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.horizontal, 6)
+        .padding(.vertical, 3)
+        .background(highlight.map { $0.color.color.opacity(0.35) } ?? Color.clear,
+                    in: RoundedRectangle(cornerRadius: 6))
+        .overlay {
+            if reference.bookNumber == verse.bookNumber,
+               reference.chapter == verse.chapter,
+               reference.verse == verse.verse {
+                RoundedRectangle(cornerRadius: 6)
+                    .strokeBorder(Color.accentColor.opacity(0.6), lineWidth: 1)
+            }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            reference.selectVerse(verse.verse)
+        }
+        .contextMenu {
+            Button {
+                noteVerse = verse
+            } label: {
+                Label(hasNote ? "Editar nota" : "Adicionar nota", systemImage: "note.text")
+            }
+            Menu {
+                ForEach(HighlightColor.allCases) { color in
+                    Button {
+                        userData.setHighlight(key: key, moduleTitle: module.title,
+                                              bookName: selectedBook?.shortName ?? "",
+                                              verseText: verse.text, color: color)
+                    } label: {
+                        Label(color.rawValue,
+                              systemImage: highlight?.color == color ? "checkmark.circle.fill" : "circle.fill")
+                    }
+                }
+                if highlight != nil {
+                    Button(role: .destructive) {
+                        userData.setHighlight(key: key, moduleTitle: module.title,
+                                              bookName: selectedBook?.shortName ?? "",
+                                              verseText: verse.text, color: nil)
+                    } label: {
+                        Label("Remover destaque", systemImage: "eraser")
+                    }
+                }
+            } label: {
+                Label("Destacar", systemImage: "highlighter")
+            }
+            Button {
+                store.toggleFavorite(verse, module: module,
+                                     bookName: selectedBook?.shortName ?? "")
+            } label: {
+                Label(store.isFavorite(verse, module: module) ? "Desfavoritar" : "Favoritar",
+                      systemImage: "bookmark")
             }
         }
     }
@@ -308,6 +417,29 @@ struct ReaderView: View {
         .themedSurface(themes.current?.ancillaryWindowsAppearance?.mainWindowControls)
     }
 
+    /// Abre o destino pedido por um link B:, busca, nota, destaque ou histórico.
+    private func handlePendingNavigation(_ module: BibleModule) {
+        guard let target = reference.pendingNavigation else { return }
+        if books.isEmpty {
+            books = (try? BibleDatabase.books(in: module)) ?? []
+        }
+        guard let book = books.first(where: { $0.bookNumber == target.bookNumber }) else {
+            reference.consumeNavigation()
+            store.errorMessage = "Este livro não existe no módulo ativo (\(module.title))."
+            return
+        }
+        selectedBookNumber = book.bookNumber
+        chapter = target.chapter
+        loadChapter(module, verse: target.verse)
+        reference.consumeNavigation()
+        if let verse = target.verse {
+            // Espera o capítulo renderizar antes de rolar até o versículo.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                scrollTarget = verse
+            }
+        }
+    }
+
     private func loadBooks(for module: BibleModule) {
         do {
             books = try BibleDatabase.books(in: module)
@@ -324,21 +456,23 @@ struct ReaderView: View {
         }
     }
 
-    private func loadChapter(_ module: BibleModule) {
-        guard let selectedBookNumber else { return }
+    private func loadChapter(_ module: BibleModule, verse: Int? = nil) {
+        guard let selectedBookNumber, let book = selectedBook else { return }
         do {
             chapterCount = try BibleDatabase.chapterCount(
                 module: module,
                 bookNumber: selectedBookNumber
             )
             chapter = min(max(chapter, 1), chapterCount)
-            reference.selectChapter(chapter)
+            reference.select(bookNumber: book.bookNumber, name: book.shortName,
+                             chapter: chapter, verse: verse)
             verses = try BibleDatabase.verses(
                 module: module,
                 bookNumber: selectedBookNumber,
                 chapter: chapter
             )
             loadError = nil
+            userData.recordVisit(module: module, book: book, chapter: chapter, verse: verse)
         } catch {
             loadError = error.localizedDescription
         }
@@ -362,8 +496,66 @@ struct ReaderView: View {
     }
 }
 
+/// Editor de nota de um versículo.
+struct NoteEditorView: View {
+    let module: BibleModule
+    let bookName: String
+    let verse: BibleVerse
+    @EnvironmentObject private var userData: UserDataStore
+    @Environment(\.dismiss) private var dismiss
+    @State private var text = ""
+
+    private var key: VerseKey {
+        VerseKey(moduleID: module.id, bookNumber: verse.bookNumber,
+                 chapter: verse.chapter, verse: verse.verse)
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("\(bookName) \(verse.chapter):\(verse.verse)")
+                    .font(.headline)
+                Text(BibleTextFormatter.plainText(verse.text))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                TextEditor(text: $text)
+                    .frame(minHeight: 160)
+                    .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(.quaternary))
+                Spacer()
+            }
+            .padding()
+            .navigationTitle("Nota")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancelar") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Salvar") {
+                        userData.saveNote(key: key, moduleTitle: module.title,
+                                          bookName: bookName, text: text)
+                        dismiss()
+                    }
+                }
+                if userData.note(for: key) != nil {
+                    ToolbarItem(placement: .bottomBar) {
+                        Button("Excluir nota", role: .destructive) {
+                            userData.deleteNote(key: key)
+                            dismiss()
+                        }
+                    }
+                }
+            }
+            .onAppear {
+                text = userData.note(for: key)?.text ?? ""
+            }
+        }
+    }
+}
+
 struct SearchView: View {
     @EnvironmentObject private var store: BibleLibraryStore
+    @EnvironmentObject private var reference: BibleReferenceStore
     @State private var query = ""
     @State private var results: [BibleSearchResult] = []
     @State private var searchError: String?
@@ -397,14 +589,24 @@ struct SearchView: View {
                     )
                 } else {
                     List(results) { result in
+                        Button {
+                            reference.open(bookNumber: result.book.bookNumber,
+                                           chapter: result.chapter, verse: result.verse)
+                        } label: {
                         VStack(alignment: .leading, spacing: 5) {
                             Text("\(result.book.shortName) \(result.chapter):\(result.verse)")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(.tint)
                             Text(BibleTextFormatter.plainText(result.text))
                                 .font(.body)
+                                .foregroundStyle(.primary)
+                                .multilineTextAlignment(.leading)
                         }
                         .padding(.vertical, 3)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
             }
@@ -436,34 +638,129 @@ struct SearchView: View {
 
 struct SavedItemsView: View {
     @EnvironmentObject private var store: BibleLibraryStore
+    @EnvironmentObject private var reference: BibleReferenceStore
+    @EnvironmentObject private var userData: UserDataStore
+
+    private var isEmpty: Bool {
+        store.favorites.isEmpty && userData.notes.isEmpty
+            && userData.highlights.isEmpty && userData.history.isEmpty
+    }
 
     var body: some View {
         NavigationStack {
             Group {
-                if store.favorites.isEmpty {
+                if isEmpty {
                     ContentUnavailableView(
                         "Nada salvo ainda",
                         systemImage: "bookmark",
-                        description: Text("Toque no marcador ao lado de um versículo durante a leitura para adicioná-lo aqui.")
+                        description: Text("Durante a leitura, toque no marcador para favoritar e segure um versículo para adicionar nota ou destaque.")
                     )
                 } else {
                     List {
-                        ForEach(store.favorites) { favorite in
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text("\(favorite.bookName) \(favorite.chapter):\(favorite.verse)")
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundStyle(.tint)
-                                Text(BibleTextFormatter.plainText(favorite.text))
-                                Text(favorite.moduleTitle)
-                                    .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                        if !store.favorites.isEmpty {
+                            Section("Favoritos") {
+                                ForEach(store.favorites) { favorite in
+                                    Button {
+                                        if let target = favorite.linkTarget {
+                                            reference.open(target)
+                                        }
+                                    } label: {
+                                        savedRow(title: "\(favorite.bookName) \(favorite.chapter):\(favorite.verse)",
+                                                 text: BibleTextFormatter.plainText(favorite.text),
+                                                 detail: favorite.moduleTitle)
+                                    }
+                                    .buttonStyle(.plain)
+                                    .swipeActions {
+                                        Button(role: .destructive) {
+                                            store.removeFavorite(favorite)
+                                        } label: {
+                                            Label("Remover", systemImage: "trash")
+                                        }
+                                    }
+                                }
                             }
-                            .padding(.vertical, 4)
-                            .swipeActions {
-                                Button(role: .destructive) {
-                                    store.removeFavorite(favorite)
-                                } label: {
-                                    Label("Remover", systemImage: "trash")
+                        }
+
+                        if !userData.notes.isEmpty {
+                            Section("Notas") {
+                                ForEach(userData.notes) { note in
+                                    Button {
+                                        reference.open(bookNumber: note.key.bookNumber,
+                                                       chapter: note.key.chapter,
+                                                       verse: note.key.verse)
+                                    } label: {
+                                        savedRow(title: "\(note.bookName) \(note.key.chapter):\(note.key.verse)",
+                                                 text: note.text,
+                                                 detail: note.moduleTitle)
+                                    }
+                                    .buttonStyle(.plain)
+                                    .swipeActions {
+                                        Button(role: .destructive) {
+                                            userData.deleteNote(key: note.key)
+                                        } label: {
+                                            Label("Excluir", systemImage: "trash")
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        if !userData.highlights.isEmpty {
+                            Section("Destaques") {
+                                ForEach(userData.highlights) { highlight in
+                                    Button {
+                                        reference.open(bookNumber: highlight.key.bookNumber,
+                                                       chapter: highlight.key.chapter,
+                                                       verse: highlight.key.verse)
+                                    } label: {
+                                        HStack(spacing: 10) {
+                                            Circle()
+                                                .fill(highlight.color.color)
+                                                .frame(width: 12, height: 12)
+                                            savedRow(title: "\(highlight.bookName) \(highlight.key.chapter):\(highlight.key.verse)",
+                                                     text: BibleTextFormatter.plainText(highlight.verseText),
+                                                     detail: highlight.moduleTitle)
+                                        }
+                                    }
+                                    .buttonStyle(.plain)
+                                    .swipeActions {
+                                        Button(role: .destructive) {
+                                            userData.setHighlight(key: highlight.key,
+                                                                  moduleTitle: highlight.moduleTitle,
+                                                                  bookName: highlight.bookName,
+                                                                  verseText: highlight.verseText,
+                                                                  color: nil)
+                                        } label: {
+                                            Label("Remover", systemImage: "trash")
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        if !userData.history.isEmpty {
+                            Section {
+                                ForEach(userData.history) { entry in
+                                    Button {
+                                        reference.open(bookNumber: entry.bookNumber,
+                                                       chapter: entry.chapter,
+                                                       verse: entry.verse)
+                                    } label: {
+                                        savedRow(title: entry.verse.map {
+                                                     "\(entry.bookName) \(entry.chapter):\($0)"
+                                                 } ?? "\(entry.bookName) \(entry.chapter)",
+                                                 text: entry.moduleTitle,
+                                                 detail: entry.visitedAt.formatted(date: .abbreviated,
+                                                                                   time: .shortened))
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                            } header: {
+                                HStack {
+                                    Text("Histórico de leitura")
+                                    Spacer()
+                                    Button("Limpar") { userData.clearHistory() }
+                                        .font(.caption)
                                 }
                             }
                         }
@@ -472,6 +769,23 @@ struct SavedItemsView: View {
             }
             .navigationTitle("Salvos")
         }
+    }
+
+    private func savedRow(title: String, text: String, detail: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.tint)
+            Text(text)
+                .foregroundStyle(.primary)
+                .multilineTextAlignment(.leading)
+            Text(detail)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+        }
+        .padding(.vertical, 4)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
     }
 }
 

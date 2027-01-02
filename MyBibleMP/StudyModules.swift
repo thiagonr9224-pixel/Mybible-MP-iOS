@@ -154,8 +154,44 @@ enum StudyDatabase {
         return min(day, lastDay)
     }
 
+    /// Procura um verbete Strong (ex.: "G3056", "H430" ou só o número)
+    /// nos módulos de dicionário importados. Devolve o módulo e o HTML.
+    static func strongEntry(modules: [StudyModule], code: String) -> (module: StudyModule, html: String)? {
+        let normalized = code.uppercased().trimmingCharacters(in: .whitespaces)
+        let digits = normalized.filter(\.isNumber)
+        var candidates = [normalized, digits]
+        if normalized.first?.isNumber == true {
+            candidates += ["G\(digits)", "H\(digits)"]
+        }
+        var seen = Set<String>()
+        candidates = candidates.filter { seen.insert($0).inserted }
+        for module in modules where module.kind == .dictionary {
+            guard let db = try? SQLiteConnection(url: module.fileURL) else { continue }
+            for candidate in candidates where !candidate.isEmpty {
+                var found: String?
+                // Verbete exato ("G3056") ou com complemento ("G3056 - λόγος").
+                try? db.rows(sql: """
+                    SELECT definition FROM dictionary
+                    WHERE UPPER(TRIM(topic)) = ?
+                       OR UPPER(TRIM(topic)) LIKE ? OR UPPER(TRIM(topic)) LIKE ?
+                       OR UPPER(TRIM(topic)) LIKE ?
+                    LIMIT 1
+                    """,
+                             textParameters: [candidate, candidate + " %",
+                                              candidate + ":%", candidate + "-%"]) {
+                    found = SQLiteConnection.text($0, 0)
+                }
+                if let found, !found.isEmpty {
+                    return (module, found)
+                }
+            }
+        }
+        return nil
+    }
+
     /// Monta a página HTML com o estilo e as imagens embutidas do módulo.
-    static func page(module: StudyModule, body: String) -> String {
+    static func page(module: StudyModule, body: String,
+                     fontSize: Double = 17, sepia: Bool = false) -> String {
         var style = ""
         var content = body
         if let db = try? SQLiteConnection(url: module.fileURL) {
@@ -185,7 +221,10 @@ enum StudyDatabase {
         <html><head><meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <style>
-        body { font: -apple-system-body; color: #111; background: #fff; margin: 14px; }
+        body { font: -apple-system-body; font-size: \(Int(fontSize))px;
+               color: \(sepia ? "#3b2f1e" : "#111");
+               background: \(sepia ? "#f4ecd8" : "#fff"); margin: 14px; }
+        a { color: #0a5cad; }
         img, table { max-width: 100%; height: auto; }
         \(style)
         </style></head><body>\(content)</body></html>

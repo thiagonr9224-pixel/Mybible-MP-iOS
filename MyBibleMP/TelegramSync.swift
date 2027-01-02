@@ -112,7 +112,7 @@ final class TelegramSync: ObservableObject {
         set { defaults.set(try? JSONEncoder().encode(newValue), forKey: "tgPending") }
     }
 
-    func sync(library: BibleLibraryStore, themes: ThemeStore) async {
+    func sync(library: BibleLibraryStore, themes: ThemeStore, userData: UserDataStore) async {
         guard !isSyncing, let token = TokenKeychain.load() else { return }
         isSyncing = true
         log = []
@@ -125,7 +125,7 @@ final class TelegramSync: ObservableObject {
             }
             if pending.isEmpty { log.append("Nenhum arquivo novo.") }
             for file in pending {
-                await download(file, token: token, library: library, themes: themes)
+                await download(file, token: token, library: library, themes: themes, userData: userData)
             }
         } catch {
             log.append(error.localizedDescription)
@@ -175,7 +175,8 @@ final class TelegramSync: ObservableObject {
     }
 
     private func download(_ file: RemoteFile, token: String,
-                          library: BibleLibraryStore, themes: ThemeStore) async {
+                          library: BibleLibraryStore, themes: ThemeStore,
+                          userData: UserDataStore) async {
         let lower = file.name.lowercased()
         let isTheme = lower.hasSuffix(".json")
         let isModule = [".sqlite3", ".sqlite", ".db"].contains { lower.hasSuffix($0) }
@@ -209,6 +210,13 @@ final class TelegramSync: ObservableObject {
             return
         }
         do {
+            if isTheme, let data = try? Data(contentsOf: local), UserDataStore.isUserData(data) {
+                // Arquivo de notas/destaques/histórico/favoritos exportado pelo app.
+                let favorites = try userData.importData(data)
+                library.mergeFavorites(favorites)
+                finish(file, message: "\(file.name): dados sincronizados.")
+                return
+            }
             if isTheme {
                 try themes.install(from: local)
             } else {

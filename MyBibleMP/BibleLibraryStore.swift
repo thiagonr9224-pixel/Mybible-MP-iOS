@@ -10,6 +10,20 @@ struct SavedBibleVerse: Identifiable, Codable {
     let chapter: Int
     let verse: Int
     let text: String
+    // Opcionais para continuar lendo favoritos salvos por versões anteriores.
+    var moduleID: String?
+    var bookNumber: Int?
+
+    /// Destino para reabrir o favorito no leitor (inclusive os antigos,
+    /// cujo id já traz "módulo|livro-capítulo-versículo").
+    var linkTarget: BibleLinkTarget? {
+        if let bookNumber {
+            return BibleLinkTarget(bookNumber: bookNumber, chapter: chapter, verse: verse)
+        }
+        let parts = id.split(separator: "|").last?.split(separator: "-") ?? []
+        guard parts.count == 3, let book = Int(parts[0]) else { return nil }
+        return BibleLinkTarget(bookNumber: book, chapter: chapter, verse: verse)
+    }
 }
 
 final class BibleLibraryStore: ObservableObject {
@@ -143,8 +157,18 @@ final class BibleLibraryStore: ObservableObject {
         } else {
             favorites.append(SavedBibleVerse(id: key, moduleTitle: module.title,
                                              bookName: bookName, chapter: verse.chapter,
-                                             verse: verse.verse, text: verse.text))
+                                             verse: verse.verse, text: verse.text,
+                                             moduleID: module.id, bookNumber: verse.bookNumber))
         }
+        if let data = try? JSONEncoder().encode(favorites) {
+            UserDefaults.standard.set(data, forKey: favoritesKey)
+        }
+    }
+
+    /// Mescla favoritos vindos de um arquivo/sincronização importado.
+    func mergeFavorites(_ incoming: [SavedBibleVerse]) {
+        let known = Set(favorites.map(\.id))
+        favorites += incoming.filter { !known.contains($0.id) }
         if let data = try? JSONEncoder().encode(favorites) {
             UserDefaults.standard.set(data, forKey: favoritesKey)
         }
